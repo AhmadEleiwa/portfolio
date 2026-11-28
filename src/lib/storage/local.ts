@@ -53,8 +53,32 @@ export function createLocalStorageAdapter(
           return parsed.data;
         }
         return createSeedStore();
-      } catch {
-        return createSeedStore();
+      } catch (err) {
+        const seed = createSeedStore();
+        const isNotFound =
+          typeof err === "object" &&
+          err !== null &&
+          "code" in err &&
+          (err as { code?: string }).code === "ENOENT";
+        if (
+          isNotFound &&
+          process.env.NODE_ENV === "development" &&
+          process.env.VERCEL !== "1"
+        ) {
+          try {
+            await fs.mkdir(path.dirname(/*turbopackIgnore: true*/ storeFilePath), {
+              recursive: true,
+            });
+            await fs.writeFile(
+              /*turbopackIgnore: true*/ storeFilePath,
+              JSON.stringify(seed, null, 2),
+              "utf-8"
+            );
+          } catch {
+            // Ignore seed write errors and return in-memory seed
+          }
+        }
+        return seed;
       }
     },
 

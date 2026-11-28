@@ -65,6 +65,20 @@ describe("storage adapters", () => {
     expect(blocked.remaining).toBe(0);
   });
 
+  it("local adapter auto-seeds store.json on first run in development", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    const storeFile = path.join(tempDir, "auto-seed-store.json");
+    const adapter = createLocalStorageAdapter({
+      storeFilePath: storeFile,
+      uploadsDir: path.join(tempDir, "uploads"),
+    });
+
+    const seeded = await adapter.readStore();
+    expect(seeded.content.site.name).toBe("Ahmad Ilawa");
+    const raw = await fs.readFile(storeFile, "utf-8");
+    expect(JSON.parse(raw).content.site.name).toBe("Ahmad Ilawa");
+  });
+
   it("local adapter blocks writes when VERCEL=1", async () => {
     vi.stubEnv("VERCEL", "1");
     const adapter = createLocalStorageAdapter({

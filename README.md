@@ -49,7 +49,15 @@ A minimal, full-viewport portfolio website and authenticated admin dashboard bui
    npm run dev
    ```
 
-7. Visit `http://localhost:3000` for the public site and `http://localhost:3000/admin` for the dashboard.
+   To preview on your phone over the same Wi-Fi, run:
+
+   ```bash
+   npm run dev:mobile
+   ```
+
+   Then open `http://<your-local-ip>:3000` on your phone.
+
+7. On first run in development, `.data/store.json` is automatically seeded with Ahmad Ilawa's portfolio content and default themes so the site renders real data immediately with no manual setup. Visit `http://localhost:3000` for the public site and `http://localhost:3000/admin` for the dashboard.
 
 ---
 
@@ -85,19 +93,21 @@ Passwords are never stored in the database or source code. To change your admin 
 
 ---
 
-## Deploying to Vercel
+## Deploying to Vercel & Preview Deployments
 
 1. Push this repository to GitHub/GitLab/Bitbucket.
 2. Import the repository into Vercel (framework preset: **Next.js**).
-3. Configure the environment variables listed above and connect Upstash Redis + Vercel Blob.
+3. Configure the environment variables listed above (select **Production** and **Preview** scopes in Vercel Project Settings) and connect Upstash Redis + Vercel Blob.
 4. Click **Deploy**.
-5. Once deployed, visit `/admin`, sign in, upload your portrait photo, and publish any content updates (changes take effect immediately via `revalidateTag` / `revalidatePath` without redeploying).
+5. **Preview Deployments**: Every push to a non-production branch automatically creates a Vercel Preview Deployment (`https://<branch-hash>.vercel.app`). Because CSRF origin checks validate against the request host (`x-forwarded-host` / `host`), cookies use `Secure` on HTTPS, and `sitemap.xml`/`robots.txt` fall back to `VERCEL_URL`, both the public site and `/admin` work out of the box on Preview Deployments.
+6. Once deployed, visit `/admin`, sign in, upload your portrait photo, and publish any content updates (changes take effect immediately via `revalidateTag` / `revalidatePath` without redeploying).
 
 ---
 
 ## Scripts
 
 - `npm run dev` — Start local Next.js dev server
+- `npm run dev:mobile` — Start dev server bound to `0.0.0.0` for local Wi-Fi mobile testing
 - `npm run build` — Production build
 - `npm run typecheck` — Run `tsc --noEmit`
 - `npm run lint` — Run ESLint

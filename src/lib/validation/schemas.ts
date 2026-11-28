@@ -82,6 +82,7 @@ export const courseSchema = z.object({
   provider: z.string().trim().min(1, "Provider is required").max(100),
   year: z.string().trim().max(30),
   link: optionalUrlOrPathSchema,
+  certificateUrl: optionalUrlOrPathSchema.default(""),
   visible: z.boolean(),
   order: z.number().int().min(0),
 });

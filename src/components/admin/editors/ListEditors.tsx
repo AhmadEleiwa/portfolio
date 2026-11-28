@@ -418,6 +418,7 @@ export function CoursesEditor({ courses, onChange, errors }: CoursesEditorProps)
         provider: "Provider",
         year: "",
         link: "",
+        certificateUrl: "",
         visible: true,
         order: courses.length,
       },
@@ -540,6 +541,32 @@ export function CoursesEditor({ courses, onChange, errors }: CoursesEditorProps)
                   className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus:border-[var(--text)] focus:outline-none"
                 />
                 <FieldError message={errors[`courses.${index}.link`]} />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="mb-1 block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted)]">
+                  Certificate PDF path or URL (optional)
+                </label>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    value={course.certificateUrl}
+                    placeholder="/certs/certificate.pdf"
+                    onChange={(e) => updateAt(index, { certificateUrl: e.target.value })}
+                    className="min-w-[200px] flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-xs text-[var(--text)] focus:border-[var(--text)] focus:outline-none"
+                  />
+                  {course.certificateUrl ? (
+                    <a
+                      href={course.certificateUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 font-mono text-xs text-[var(--text)] hover:border-[var(--text)]"
+                    >
+                      Open PDF
+                    </a>
+                  ) : null}
+                </div>
+                <FieldError message={errors[`courses.${index}.certificateUrl`]} />
               </div>
             </div>
           </div>

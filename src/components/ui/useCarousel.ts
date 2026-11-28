@@ -37,6 +37,7 @@ function getDocumentHiddenSnapshot(): boolean {
 export interface UseCarouselOptions {
   total: number;
   autoplaySeconds: number;
+  paused?: boolean;
 }
 
 interface SlideState {
@@ -46,7 +47,11 @@ interface SlideState {
   transitionId: number;
 }
 
-export function useCarousel({ total, autoplaySeconds }: UseCarouselOptions) {
+export function useCarousel({
+  total,
+  autoplaySeconds,
+  paused = false,
+}: UseCarouselOptions) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [slide, setSlide] = useState<SlideState>({
     index: 0,
@@ -161,7 +166,7 @@ export function useCarousel({ total, autoplaySeconds }: UseCarouselOptions) {
     return () => observer.disconnect();
   }, []);
 
-  const isPaused = isHovered || isFocused || isTouching || isDocumentHidden;
+  const isPaused = paused || isHovered || isFocused || isTouching || isDocumentHidden;
   const isPlaying =
     total > 1 && isInView && !isPaused && !prefersReducedMotion && autoplaySeconds > 0;
 

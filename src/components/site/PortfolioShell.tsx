@@ -6,6 +6,7 @@ import { CoursesScene } from "./CoursesScene";
 import { ExperienceScene } from "./ExperienceScene";
 import { HeroScene } from "./HeroScene";
 import { ProjectsScene } from "./ProjectsScene";
+import { SectionDots } from "./SectionDots";
 import { TopBar } from "./TopBar";
 
 interface PortfolioShellProps {
@@ -34,6 +35,8 @@ export function PortfolioShell({
   const afterHeroSection =
     heroIndex >= 0 ? visibleSections[heroIndex + 1] : visibleSections[0];
 
+  const autoplaySeconds = content.sectionSettings.autoplaySeconds ?? 5;
+
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <a
@@ -50,6 +53,8 @@ export function PortfolioShell({
         isDefaultDark={activeTheme.isDark}
         pairedThemeName={pairedTheme?.name}
       />
+
+      <SectionDots sections={visibleSections} />
 
       <main id="main-content">
         {visibleSections.map((section) => {
@@ -75,6 +80,7 @@ export function PortfolioShell({
                 <ProjectsScene
                   key={section.id}
                   projects={visibleProjects}
+                  autoplaySeconds={autoplaySeconds}
                   label={section.label}
                 />
               );
@@ -83,6 +89,7 @@ export function PortfolioShell({
                 <ExperienceScene
                   key={section.id}
                   experience={visibleExperience}
+                  autoplaySeconds={autoplaySeconds}
                   label={section.label}
                 />
               );
@@ -91,6 +98,7 @@ export function PortfolioShell({
                 <CoursesScene
                   key={section.id}
                   courses={visibleCourses}
+                  autoplaySeconds={autoplaySeconds}
                   label={section.label}
                 />
               );

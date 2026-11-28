@@ -74,7 +74,7 @@ export function AboutScene({ about, label = "About" }: AboutSceneProps) {
               Jenin, Palestine
             </p>
             <p className="mt-0.5 font-mono text-[11px] text-[var(--accent-game)]">
-              Godot on the side
+              Software & AI Systems
             </p>
           </div>
         </div>

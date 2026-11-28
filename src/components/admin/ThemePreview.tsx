@@ -52,7 +52,7 @@ export function ThemePreview({ theme, site }: ThemePreviewProps) {
                 AI Engineer
               </span>
               <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--accent-game)]">
-                Godot Dev
+                Full-Stack Developer
               </span>
             </div>
           </div>

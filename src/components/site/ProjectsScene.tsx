@@ -15,26 +15,22 @@ interface ProjectsSceneProps {
 
 const TAG_LABEL: Record<ProjectTag, string> = {
   ai: "AI",
-  game: "Godot",
   web: "Web",
 };
 
 const TAG_PILL_STYLE: Record<ProjectTag, string> = {
   ai: "tint-ai text-[var(--accent-ai)] border-[var(--accent-ai)]/35",
-  game: "tint-game text-[var(--accent-game)] border-[var(--accent-game)]/35",
-  web: "bg-[var(--bg)] text-[var(--muted)] border-[var(--border)]",
+  web: "tint-game text-[var(--accent-game)] border-[var(--accent-game)]/35",
 };
 
 const TAG_TOP_BAR: Record<ProjectTag, string> = {
   ai: "bg-[var(--accent-ai)]",
-  game: "bg-[var(--accent-game)]",
-  web: "bg-[var(--text)]",
+  web: "bg-[var(--accent-game)]",
 };
 
 const TAG_MEDIA_BG: Record<ProjectTag, string> = {
   ai: "tint-ai-soft",
-  game: "tint-game-soft",
-  web: "bg-[var(--bg)]",
+  web: "tint-game-soft",
 };
 
 function ProjectCard({

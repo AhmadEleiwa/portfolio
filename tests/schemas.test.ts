@@ -17,11 +17,12 @@ describe("zod schemas and seed content", () => {
     expect(seed.content.contact.phone).toBe("");
   });
 
-  it("hides Godot project by default while keeping it in seed", () => {
+  it("focuses seed projects and taglines on AI and Full-Stack engineering", () => {
     const seed = createSeedStore();
-    const godot = seed.content.projects.find((p) => p.tag === "game");
-    expect(godot).toBeDefined();
-    expect(godot?.visible).toBe(false);
+    expect(seed.content.site.taglines).toEqual(["AI Engineer", "Full-Stack Developer"]);
+    expect(seed.content.projects.every((p) => p.tag === "ai" || p.tag === "web")).toBe(
+      true
+    );
   });
 
   it("hides empty sections automatically in getVisibleSections", () => {

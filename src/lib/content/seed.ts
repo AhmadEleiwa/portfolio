@@ -10,7 +10,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
     name: "Ahmad Ilawa",
     headline:
       "Full Stack Developer | Building Production-Ready AI & RAG Solutions | React, Node, Python, LLMs",
-    taglines: ["AI Engineer", "Godot Dev"],
+    taglines: ["AI Engineer", "Full-Stack Developer"],
     photoUrl: "",
     seo: {
       title: "Ahmad Ilawa — AI Engineer & Full-Stack Developer",
@@ -23,7 +23,7 @@ export const DEFAULT_CONTENT: PortfolioContent = {
       "Computer Systems Engineer building production-ready web apps and applied AI systems.",
     paragraphs: [
       "B.Sc. in Computer System Engineering from Arab American University Palestine (graduated July 2024), based in Jenin, Palestine.",
-      "I focus on full-stack TypeScript, Python, and RAG architectures in production, with Godot game development as a creative side path.",
+      "I focus on production-ready RAG pipelines, LLM integrations, and full-stack TypeScript and Python systems.",
     ],
     skills: [
       "JavaScript",
@@ -98,18 +98,6 @@ export const DEFAULT_CONTENT: PortfolioContent = {
       link: "https://github.com/ahmadilawa",
       visible: true,
       order: 3,
-    },
-    {
-      id: "godot-prototype",
-      title: "Godot Prototype",
-      description:
-        "Placeholder Godot game project ready to showcase upcoming indie development experiments.",
-      tag: "game",
-      stack: ["Godot", "C#", "GDScript"],
-      mediaUrl: "",
-      link: "",
-      visible: false,
-      order: 4,
     },
   ],
   experience: [
@@ -190,7 +178,6 @@ export const DEFAULT_CONTENT: PortfolioContent = {
     links: [
       { label: "GitHub", url: "https://github.com/ahmadilawa" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/ahmadilawa/" },
-      { label: "itch.io", url: "https://itch.io" },
     ],
     showPhone: false,
     phone: "",

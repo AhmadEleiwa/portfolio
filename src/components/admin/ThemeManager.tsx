@@ -26,8 +26,8 @@ const TOKEN_FIELDS: Array<{ key: keyof ThemeTokens; label: string }> = [
   { key: "text", label: "Text" },
   { key: "muted", label: "Muted" },
   { key: "border", label: "Border" },
-  { key: "accentAi", label: "Accent AI" },
-  { key: "accentGame", label: "Accent Game" },
+  { key: "accentAi", label: "Accent Primary (AI)" },
+  { key: "accentGame", label: "Accent Secondary" },
   { key: "inverseBg", label: "Inverse background" },
   { key: "inverseText", label: "Inverse text" },
 ];

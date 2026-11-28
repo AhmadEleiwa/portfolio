@@ -48,7 +48,7 @@ export const aboutSchema = z.object({
   skills: z.array(z.string().trim().min(1).max(60)).max(60),
 });
 
-export const projectTagSchema = z.enum(["ai", "game", "web"]);
+export const projectTagSchema = z.enum(["ai", "web"]);
 
 export const projectSchema = z.object({
   id: z.string().trim().min(1),

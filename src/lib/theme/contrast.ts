@@ -92,14 +92,14 @@ export function checkThemeContrast(tokens: ThemeTokens): ContrastCheckResult[] {
     },
     {
       id: "ai-on-surface",
-      label: "AI accent on Surface",
+      label: "Primary accent on Surface",
       foreground: tokens.accentAi,
       background: tokens.surface,
       minimumRequired: 4.5,
     },
     {
       id: "game-on-surface",
-      label: "Game accent on Surface",
+      label: "Secondary accent on Surface",
       foreground: tokens.accentGame,
       background: tokens.surface,
       minimumRequired: 4.5,

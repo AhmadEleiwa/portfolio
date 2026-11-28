@@ -54,18 +54,11 @@ export function HeroScene({ site, nextSectionId }: HeroSceneProps) {
             className="mt-5 flex flex-wrap items-center justify-center gap-2.5"
           >
             {site.taglines.map((tag, index) => {
-              const isGame = /godot|game/i.test(tag);
               const isAi = /ai|llm|ml|rag/i.test(tag);
-              const pillStyle = isGame
-                ? "tint-game border-[var(--accent-game)]/35 text-[var(--accent-game)]"
-                : isAi
-                  ? "tint-ai border-[var(--accent-ai)]/35 text-[var(--accent-ai)]"
-                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]";
-              const dotColor = isGame
-                ? "bg-[var(--accent-game)]"
-                : isAi
-                  ? "bg-[var(--accent-ai)]"
-                  : "bg-[var(--muted)]";
+              const pillStyle = isAi
+                ? "tint-ai border-[var(--accent-ai)]/35 text-[var(--accent-ai)]"
+                : "tint-game border-[var(--accent-game)]/35 text-[var(--accent-game)]";
+              const dotColor = isAi ? "bg-[var(--accent-ai)]" : "bg-[var(--accent-game)]";
 
               return (
                 <li

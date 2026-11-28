@@ -131,8 +131,7 @@ export function ProjectsEditor({ projects, onChange, errors }: ProjectsEditorPro
                   className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus:border-[var(--text)] focus:outline-none"
                 >
                   <option value="ai">AI</option>
-                  <option value="game">Godot</option>
-                  <option value="web">Web</option>
+                  <option value="web">Web / Full-Stack</option>
                 </select>
               </div>
             </div>

@@ -39,9 +39,21 @@ export interface UseCarouselOptions {
   autoplaySeconds: number;
 }
 
+interface SlideState {
+  index: number;
+  prevIndex: number | null;
+  direction: 1 | -1;
+  transitionId: number;
+}
+
 export function useCarousel({ total, autoplaySeconds }: UseCarouselOptions) {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [rawIndex, setRawIndex] = useState(0);
+  const [slide, setSlide] = useState<SlideState>({
+    index: 0,
+    prevIndex: null,
+    direction: 1,
+    transitionId: 0,
+  });
   const [isInView, setIsInView] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -64,15 +76,39 @@ export function useCarousel({ total, autoplaySeconds }: UseCarouselOptions) {
     () => false
   );
 
-  const activeIndex = total > 0 ? ((rawIndex % total) + total) % total : 0;
+  const activeIndex = total > 0 ? ((slide.index % total) + total) % total : 0;
+  const previousIndex =
+    slide.prevIndex !== null && total > 0
+      ? ((slide.prevIndex % total) + total) % total
+      : null;
+
+  const reset = useCallback(() => {
+    elapsedRef.current = 0;
+    setProgress(0);
+    setSlide({
+      index: 0,
+      prevIndex: null,
+      direction: 1,
+      transitionId: 0,
+    });
+  }, []);
 
   const goTo = useCallback(
-    (index: number) => {
+    (targetIndex: number) => {
       if (total <= 0) return;
-      const normalized = ((index % total) + total) % total;
+      const normalized = ((targetIndex % total) + total) % total;
       elapsedRef.current = 0;
       setProgress(0);
-      setRawIndex(normalized);
+      setSlide((prev) => {
+        const current = ((prev.index % total) + total) % total;
+        if (normalized === current) return prev;
+        return {
+          index: normalized,
+          prevIndex: current,
+          direction: normalized > current ? 1 : -1,
+          transitionId: prev.transitionId + 1,
+        };
+      });
     },
     [total]
   );
@@ -81,14 +117,30 @@ export function useCarousel({ total, autoplaySeconds }: UseCarouselOptions) {
     if (total <= 1) return;
     elapsedRef.current = 0;
     setProgress(0);
-    setRawIndex((prev) => (prev + 1) % total);
+    setSlide((prev) => {
+      const current = ((prev.index % total) + total) % total;
+      return {
+        index: (current + 1) % total,
+        prevIndex: current,
+        direction: 1,
+        transitionId: prev.transitionId + 1,
+      };
+    });
   }, [total]);
 
   const prev = useCallback(() => {
     if (total <= 1) return;
     elapsedRef.current = 0;
     setProgress(0);
-    setRawIndex((prev) => (prev - 1 + total) % total);
+    setSlide((prev) => {
+      const current = ((prev.index % total) + total) % total;
+      return {
+        index: (current - 1 + total) % total,
+        prevIndex: current,
+        direction: -1,
+        transitionId: prev.transitionId + 1,
+      };
+    });
   }, [total]);
 
   useEffect(() => {
@@ -128,7 +180,15 @@ export function useCarousel({ total, autoplaySeconds }: UseCarouselOptions) {
       if (elapsedRef.current >= durationMs) {
         elapsedRef.current = 0;
         setProgress(0);
-        setRawIndex((prev) => (prev + 1) % total);
+        setSlide((prev) => {
+          const current = ((prev.index % total) + total) % total;
+          return {
+            index: (current + 1) % total,
+            prevIndex: current,
+            direction: 1,
+            transitionId: prev.transitionId + 1,
+          };
+        });
         return;
       }
 
@@ -210,6 +270,9 @@ export function useCarousel({ total, autoplaySeconds }: UseCarouselOptions) {
   return {
     containerRef,
     activeIndex,
+    previousIndex,
+    direction: slide.direction,
+    transitionId: slide.transitionId,
     progress: prefersReducedMotion ? 1 : progress,
     isPlaying,
     isPaused,
@@ -217,6 +280,7 @@ export function useCarousel({ total, autoplaySeconds }: UseCarouselOptions) {
     next,
     prev,
     goTo,
+    reset,
     interactionProps: {
       onMouseEnter,
       onMouseLeave,

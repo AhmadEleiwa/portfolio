@@ -1,6 +1,7 @@
 "use client";
 
 import { CarouselControls } from "@/components/ui/CarouselControls";
+import { CarouselSwap } from "@/components/ui/CarouselSwap";
 import { SceneReveal } from "@/components/ui/SceneReveal";
 import { useCarousel } from "@/components/ui/useCarousel";
 import type { ExperienceItem } from "@/lib/validation/schemas";
@@ -11,6 +12,41 @@ interface ExperienceSceneProps {
   label?: string;
 }
 
+function ExperienceCard({ item }: { item: ExperienceItem }) {
+  return (
+    <article className="min-h-[280px] rounded-2xl border border-[var(--border)] border-l-4 border-l-[var(--accent-ai)] bg-[var(--bg)] p-6 sm:p-10">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="tint-ai rounded-full border border-[var(--accent-ai)]/30 px-3 py-1 font-mono text-xs text-[var(--accent-ai)]">
+          {item.dateRange}
+        </span>
+        {item.location ? (
+          <span className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--muted)]">
+            {item.location}
+          </span>
+        ) : null}
+      </div>
+
+      <h3 className="mt-4 font-heading text-2xl font-medium tracking-tight text-[var(--text)] sm:text-3xl">
+        {item.role} — {item.company}
+      </h3>
+
+      <ul className="mt-6 space-y-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+        {item.bullets.map((bullet, idx) => (
+          <li key={idx} className="flex gap-3">
+            <span
+              aria-hidden="true"
+              className="font-mono text-xs leading-6 text-[var(--accent-ai)]"
+            >
+              —
+            </span>
+            <span>{bullet}</span>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
 export function ExperienceScene({
   experience,
   autoplaySeconds,
@@ -19,6 +55,9 @@ export function ExperienceScene({
   const {
     containerRef,
     activeIndex,
+    previousIndex,
+    direction,
+    transitionId,
     progress,
     prefersReducedMotion,
     next,
@@ -33,6 +72,7 @@ export function ExperienceScene({
   if (experience.length === 0) return null;
 
   const item = experience[activeIndex] ?? experience[0];
+  const prevItem = previousIndex !== null ? (experience[previousIndex] ?? null) : null;
 
   return (
     <section
@@ -64,39 +104,13 @@ export function ExperienceScene({
           {...interactionProps}
           className="outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
         >
-          <article
-            key={item.id}
-            className="slide-enter min-h-[280px] rounded-2xl border border-[var(--border)] border-l-4 border-l-[var(--accent-ai)] bg-[var(--bg)] p-6 sm:p-10"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="tint-ai rounded-full border border-[var(--accent-ai)]/30 px-3 py-1 font-mono text-xs text-[var(--accent-ai)]">
-                {item.dateRange}
-              </span>
-              {item.location ? (
-                <span className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--muted)]">
-                  {item.location}
-                </span>
-              ) : null}
-            </div>
-
-            <h3 className="mt-4 font-heading text-2xl font-medium tracking-tight text-[var(--text)] sm:text-3xl">
-              {item.role} — {item.company}
-            </h3>
-
-            <ul className="mt-6 space-y-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-              {item.bullets.map((bullet, idx) => (
-                <li key={idx} className="flex gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="font-mono text-xs leading-6 text-[var(--accent-ai)]"
-                  >
-                    —
-                  </span>
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
+          <CarouselSwap
+            transitionId={transitionId}
+            direction={direction}
+            className="rounded-2xl"
+            previous={prevItem ? <ExperienceCard item={prevItem} /> : null}
+            current={<ExperienceCard item={item} />}
+          />
 
           <CarouselControls
             total={experience.length}

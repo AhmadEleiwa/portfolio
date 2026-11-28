@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CarouselControls } from "@/components/ui/CarouselControls";
+import { CarouselSwap } from "@/components/ui/CarouselSwap";
 import { SceneReveal } from "@/components/ui/SceneReveal";
 import { useCarousel } from "@/components/ui/useCarousel";
 import type { ProjectItem, ProjectTag } from "@/lib/validation/schemas";
@@ -163,11 +164,15 @@ export function ProjectsScene({
   const {
     containerRef,
     activeIndex,
+    previousIndex,
+    direction,
+    transitionId,
     progress,
     prefersReducedMotion,
     next,
     prev,
     goTo,
+    reset,
     interactionProps,
   } = useCarousel({
     total: filtered.length,
@@ -177,6 +182,8 @@ export function ProjectsScene({
   if (projects.length === 0) return null;
 
   const currentProject = filtered[activeIndex] ?? filtered[0];
+  const previousProject =
+    previousIndex !== null ? (filtered[previousIndex] ?? null) : null;
   const prevIndex = (activeIndex - 1 + filtered.length) % filtered.length;
   const nextIndex = (activeIndex + 1) % filtered.length;
   const showLeftPeek = filtered.length >= 3;
@@ -213,7 +220,7 @@ export function ProjectsScene({
                 type="button"
                 onClick={() => {
                   setSelectedTag("all");
-                  goTo(0);
+                  reset();
                 }}
                 aria-pressed={selectedTag === "all"}
                 className={`rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)] ${
@@ -230,7 +237,7 @@ export function ProjectsScene({
                   type="button"
                   onClick={() => {
                     setSelectedTag(tag);
-                    goTo(0);
+                    reset();
                   }}
                   aria-pressed={selectedTag === tag}
                   className={`rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)] ${
@@ -271,14 +278,21 @@ export function ProjectsScene({
               <div className="hidden w-56 shrink-0 md:block lg:w-72" aria-hidden="true" />
             )}
 
-            <div
-              key={currentProject?.id ?? activeIndex}
-              className="slide-enter w-full max-w-2xl shrink-0"
-            >
-              {currentProject ? (
-                <ProjectCard project={currentProject} index={activeIndex} />
-              ) : null}
-            </div>
+            <CarouselSwap
+              transitionId={transitionId}
+              direction={direction}
+              className="w-full max-w-2xl shrink-0 rounded-2xl"
+              previous={
+                previousProject && previousIndex !== null ? (
+                  <ProjectCard project={previousProject} index={previousIndex} isPeek />
+                ) : null
+              }
+              current={
+                currentProject ? (
+                  <ProjectCard project={currentProject} index={activeIndex} />
+                ) : null
+              }
+            />
 
             {showRightPeek ? (
               <button

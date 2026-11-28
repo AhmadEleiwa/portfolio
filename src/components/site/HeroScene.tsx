@@ -22,24 +22,26 @@ export function HeroScene({ site, nextSectionId }: HeroSceneProps) {
       className="scene relative flex flex-col items-center justify-center px-6 pt-14"
     >
       <div className="hero-enter flex max-w-2xl flex-col items-center text-center">
-        <div className="mb-8 h-28 w-28 overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface)] sm:h-32 sm:w-32">
-          {site.photoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={site.photoUrl}
-              alt={site.name}
-              width={128}
-              height={128}
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="flex h-full w-full items-center justify-center font-heading text-2xl font-medium tracking-tight text-[var(--muted)]"
-            >
-              {initials}
-            </div>
-          )}
+        <div className="mb-8 h-28 w-28 overflow-hidden rounded-full border-2 border-[var(--border)] bg-[var(--surface)] p-1 transition-colors duration-300 hover:border-[var(--accent-ai)] sm:h-32 sm:w-32">
+          <div className="h-full w-full overflow-hidden rounded-full bg-[var(--bg)]">
+            {site.photoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={site.photoUrl}
+                alt={site.name}
+                width={128}
+                height={128}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className="tint-ai flex h-full w-full items-center justify-center font-heading text-2xl font-semibold tracking-tight text-[var(--accent-ai)]"
+              >
+                {initials}
+              </div>
+            )}
+          </div>
         </div>
 
         <h1 className="font-heading text-4xl font-semibold tracking-tight text-[var(--text)] sm:text-5xl md:text-6xl">
@@ -54,18 +56,27 @@ export function HeroScene({ site, nextSectionId }: HeroSceneProps) {
             {site.taglines.map((tag, index) => {
               const isGame = /godot|game/i.test(tag);
               const isAi = /ai|llm|ml|rag/i.test(tag);
-              const accentColor = isGame
-                ? "text-[var(--accent-game)]"
+              const pillStyle = isGame
+                ? "tint-game border-[var(--accent-game)]/35 text-[var(--accent-game)]"
                 : isAi
-                  ? "text-[var(--accent-ai)]"
-                  : "text-[var(--text)]";
+                  ? "tint-ai border-[var(--accent-ai)]/35 text-[var(--accent-ai)]"
+                  : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]";
+              const dotColor = isGame
+                ? "bg-[var(--accent-game)]"
+                : isAi
+                  ? "bg-[var(--accent-ai)]"
+                  : "bg-[var(--muted)]";
 
               return (
                 <li
                   key={`${tag}-${index}`}
-                  className={`rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1 font-mono text-xs uppercase tracking-[0.08em] ${accentColor}`}
+                  className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-xs uppercase tracking-[0.08em] transition-transform duration-200 hover:-translate-y-0.5 ${pillStyle}`}
                 >
-                  {tag}
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${dotColor}`}
+                    aria-hidden="true"
+                  />
+                  <span>{tag}</span>
                 </li>
               );
             })}
@@ -77,12 +88,15 @@ export function HeroScene({ site, nextSectionId }: HeroSceneProps) {
         <a
           href={`#${nextSectionId}`}
           aria-label="Scroll to next section"
-          className="hero-enter absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[var(--muted)] hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
+          className="hero-enter group absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[var(--muted)] transition-colors duration-200 hover:text-[var(--accent-ai)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
         >
           <span className="font-mono text-[11px] uppercase tracking-[0.18em]">
             Scroll
           </span>
-          <span className="h-7 w-px bg-[var(--border)]" aria-hidden="true" />
+          <span
+            className="h-7 w-[2px] rounded-full bg-[var(--border)] transition-all duration-200 group-hover:h-9 group-hover:bg-[var(--accent-ai)]"
+            aria-hidden="true"
+          />
         </a>
       ) : null}
     </section>

@@ -1,3 +1,4 @@
+import { SceneReveal } from "@/components/ui/SceneReveal";
 import type { ContactConfig } from "@/lib/validation/schemas";
 
 interface ContactSceneProps {
@@ -17,17 +18,23 @@ export function ContactScene({
       aria-labelledby="contact-heading"
       className="scene flex flex-col justify-between bg-[var(--inverse-bg)] px-6 py-24 text-[var(--inverse-text)]"
     >
-      <div className="mx-auto my-auto w-full max-w-3xl">
-        <p
-          id="contact-heading"
-          className="mb-6 font-mono text-xs uppercase tracking-[0.14em] opacity-70"
-        >
-          {label}
-        </p>
+      <SceneReveal className="mx-auto my-auto w-full max-w-3xl">
+        <div className="mb-6 flex items-center gap-2.5">
+          <span
+            className="h-2 w-2 rounded-full bg-[var(--accent-ai)]"
+            aria-hidden="true"
+          />
+          <p
+            id="contact-heading"
+            className="font-mono text-xs uppercase tracking-[0.14em] opacity-80"
+          >
+            {label}
+          </p>
+        </div>
 
         <a
           href={`mailto:${contact.email}`}
-          className="inline-block break-all font-heading text-2xl font-medium tracking-tight underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--inverse-text)] sm:text-4xl"
+          className="inline-block break-all font-heading text-2xl font-medium tracking-tight underline-offset-8 transition-colors duration-200 hover:text-[var(--accent-ai)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--inverse-text)] sm:text-4xl"
         >
           {contact.email}
         </a>
@@ -45,7 +52,7 @@ export function ContactScene({
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-sm underline-offset-4 opacity-85 hover:underline hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--inverse-text)]"
+                    className="font-mono text-sm underline-offset-4 opacity-85 transition-all duration-200 hover:text-[var(--accent-ai)] hover:underline hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--inverse-text)]"
                   >
                     {item.label}
                   </a>
@@ -54,9 +61,9 @@ export function ContactScene({
             </ul>
           </nav>
         ) : null}
-      </div>
+      </SceneReveal>
 
-      <div className="mx-auto flex w-full max-w-3xl items-center justify-between border-t border-white/15 pt-6 font-mono text-xs opacity-60">
+      <div className="mx-auto flex w-full max-w-3xl items-center justify-between border-t border-white/15 pt-6 font-mono text-xs opacity-65">
         <span>{siteName}</span>
         <span>Jenin, Palestine</span>
       </div>

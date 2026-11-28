@@ -1,6 +1,7 @@
 "use client";
 
 import { CarouselControls } from "@/components/ui/CarouselControls";
+import { SceneReveal } from "@/components/ui/SceneReveal";
 import { useCarousel } from "@/components/ui/useCarousel";
 import type { ExperienceItem } from "@/lib/validation/schemas";
 
@@ -37,15 +38,21 @@ export function ExperienceScene({
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="scene flex items-center justify-center px-6 py-24"
+      className="scene flex items-center justify-center border-y border-[var(--border)] bg-[var(--surface)] px-6 py-24"
     >
-      <div className="w-full max-w-3xl">
-        <p
-          id="experience-heading"
-          className="mb-8 font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]"
-        >
-          {label}
-        </p>
+      <SceneReveal className="w-full max-w-3xl">
+        <div className="mb-8 flex items-center gap-2.5">
+          <span
+            className="h-2 w-2 rounded-full bg-[var(--accent-ai)]"
+            aria-hidden="true"
+          />
+          <p
+            id="experience-heading"
+            className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-ai)]"
+          >
+            {label}
+          </p>
+        </div>
 
         <div
           ref={containerRef}
@@ -57,20 +64,31 @@ export function ExperienceScene({
           {...interactionProps}
           className="outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
         >
-          <article className="min-h-[260px] rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-10">
-            <p className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--muted)]">
-              {item.dateRange}
-              {item.location ? ` · ${item.location}` : ""}
-            </p>
-            <h3 className="mt-3 font-heading text-2xl font-medium tracking-tight text-[var(--text)] sm:text-3xl">
+          <article
+            key={item.id}
+            className="slide-enter min-h-[280px] rounded-2xl border border-[var(--border)] border-l-4 border-l-[var(--accent-ai)] bg-[var(--bg)] p-6 sm:p-10"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="tint-ai rounded-full border border-[var(--accent-ai)]/30 px-3 py-1 font-mono text-xs text-[var(--accent-ai)]">
+                {item.dateRange}
+              </span>
+              {item.location ? (
+                <span className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--muted)]">
+                  {item.location}
+                </span>
+              ) : null}
+            </div>
+
+            <h3 className="mt-4 font-heading text-2xl font-medium tracking-tight text-[var(--text)] sm:text-3xl">
               {item.role} — {item.company}
             </h3>
-            <ul className="mt-6 space-y-2.5 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+
+            <ul className="mt-6 space-y-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
               {item.bullets.map((bullet, idx) => (
                 <li key={idx} className="flex gap-3">
                   <span
                     aria-hidden="true"
-                    className="font-mono text-xs leading-6 opacity-60"
+                    className="font-mono text-xs leading-6 text-[var(--accent-ai)]"
                   >
                     —
                   </span>
@@ -91,7 +109,7 @@ export function ExperienceScene({
             itemLabel="role"
           />
         </div>
-      </div>
+      </SceneReveal>
     </section>
   );
 }

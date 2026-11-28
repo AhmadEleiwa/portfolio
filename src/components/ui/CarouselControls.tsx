@@ -29,7 +29,7 @@ export function CarouselControls({
   return (
     <div className="mt-8 flex items-center justify-between gap-4">
       <div
-        className="flex flex-1 items-center gap-1.5"
+        className="flex flex-1 items-center gap-2"
         role="tablist"
         aria-label={`Select ${itemLabel}`}
       >
@@ -52,14 +52,16 @@ export function CarouselControls({
               aria-selected={isActive}
               aria-label={`Go to ${itemLabel} ${idx + 1} of ${total}`}
               onClick={() => onSelect(idx)}
-              className="group relative flex-1 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]"
+              className="group relative flex-1 py-2 transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]"
             >
-              <span className="block h-[2px] w-full overflow-hidden bg-[var(--border)]">
+              <span className="block h-[3px] w-full overflow-hidden rounded-full bg-[var(--border)]">
                 <span
-                  className="block h-full w-full origin-left bg-[var(--text)]"
+                  className={`block h-full w-full origin-left rounded-full transition-opacity duration-200 ${
+                    isActive ? "bg-[var(--accent-ai)]" : "bg-[var(--text)]"
+                  }`}
                   style={{
                     transform: `scaleX(${fillScale})`,
-                    opacity: isActive ? 1 : isPast ? 0.45 : 0,
+                    opacity: isActive ? 1 : isPast ? 0.35 : 0,
                   }}
                 />
               </span>
@@ -82,7 +84,7 @@ export function CarouselControls({
               type="button"
               onClick={onPrev}
               aria-label={`Previous ${itemLabel}`}
-              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]"
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors duration-200 hover:border-[var(--accent-ai)] hover:text-[var(--accent-ai)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]"
             >
               <svg
                 width="14"
@@ -104,7 +106,7 @@ export function CarouselControls({
               type="button"
               onClick={onNext}
               aria-label={`Next ${itemLabel}`}
-              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]"
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors duration-200 hover:border-[var(--accent-ai)] hover:text-[var(--accent-ai)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]"
             >
               <svg
                 width="14"

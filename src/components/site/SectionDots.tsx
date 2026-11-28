@@ -56,10 +56,10 @@ export function SectionDots({ sections }: SectionDotsProps) {
             className="group flex h-4 w-4 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]"
           >
             <span
-              className={`block rounded-full transition-transform ${
+              className={`block rounded-full transition-all duration-200 ${
                 isActive
-                  ? "h-2 w-2 bg-[var(--text)]"
-                  : "h-1.5 w-1.5 bg-[var(--border)] group-hover:bg-[var(--muted)]"
+                  ? "h-2.5 w-2.5 bg-[var(--accent-ai)]"
+                  : "h-1.5 w-1.5 bg-[var(--border)] group-hover:scale-125 group-hover:bg-[var(--muted)]"
               }`}
             />
           </a>

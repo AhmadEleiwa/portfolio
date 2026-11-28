@@ -78,13 +78,17 @@ export function TopBar({
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)] transition-colors duration-200">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
           <a
             href="#hero"
-            className="font-heading text-sm font-medium tracking-tight text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
+            className="inline-flex items-center gap-2.5 font-heading text-sm font-medium tracking-tight text-[var(--text)] transition-colors duration-200 hover:text-[var(--accent-ai)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
           >
-            {siteName}
+            <span
+              className="h-2 w-2 rounded-full bg-[var(--accent-ai)]"
+              aria-hidden="true"
+            />
+            <span>{siteName}</span>
           </a>
 
           <div className="flex items-center gap-5">
@@ -93,7 +97,7 @@ export function TopBar({
                 type="button"
                 onClick={toggleVisitorTheme}
                 aria-label={`Switch to ${nextThemeLabel} theme`}
-                className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)] hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
+                className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)] transition-colors duration-200 hover:border-[var(--accent-ai)] hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
               >
                 {nextThemeLabel}
               </button>
@@ -104,7 +108,7 @@ export function TopBar({
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
               aria-controls="site-menu-overlay"
-              className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--text)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
+              className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--text)] underline-offset-4 transition-colors duration-200 hover:text-[var(--accent-ai)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
             >
               {menuOpen ? "Close" : "Menu"}
             </button>
@@ -118,10 +122,10 @@ export function TopBar({
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          className="fixed inset-0 z-30 flex flex-col justify-center bg-[var(--bg)] px-6 pt-14"
+          className="overlay-enter fixed inset-0 z-30 flex flex-col justify-center bg-[var(--bg)] px-6 pt-14"
         >
           <nav className="mx-auto w-full max-w-xl" aria-label="Sections">
-            <p className="mb-6 font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
+            <p className="mb-6 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent-ai)]">
               Sections
             </p>
             <ul className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
@@ -130,10 +134,12 @@ export function TopBar({
                   <a
                     href={`#${section.id}`}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-between py-4 font-heading text-2xl font-medium text-[var(--text)] hover:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]"
+                    className="group flex items-center justify-between py-4 font-heading text-2xl font-medium text-[var(--text)] transition-colors duration-200 hover:text-[var(--accent-ai)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]"
                   >
-                    <span>{section.label}</span>
-                    <span className="font-mono text-xs text-[var(--muted)]">
+                    <span className="transition-transform duration-200 group-hover:translate-x-1">
+                      {section.label}
+                    </span>
+                    <span className="font-mono text-xs text-[var(--muted)] transition-colors duration-200 group-hover:text-[var(--accent-ai)]">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                   </a>

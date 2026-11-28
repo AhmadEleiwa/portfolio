@@ -52,8 +52,11 @@ async function main() {
   }
 
   const hash = await bcrypt.hash(password, 12);
-  console.log("\nBcrypt hash (copy into ADMIN_PASSWORD_HASH):");
+  const envLocalEscaped = hash.replace(/\$/g, "\\$");
+  console.log("\nVercel Project Settings (raw bcrypt hash):");
   console.log(hash);
+  console.log("\nFor .env.local (Next.js expands $, so escape $ as \\$):");
+  console.log(`ADMIN_PASSWORD_HASH=${envLocalEscaped}`);
 }
 
 main().catch((err) => {

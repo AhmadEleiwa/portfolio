@@ -35,6 +35,10 @@ A minimal, full-viewport portfolio website and authenticated admin dashboard bui
    npx tsx scripts/hash-password.ts
    ```
 
+   The script prints two lines:
+   - Use the **escaped** line (`ADMIN_PASSWORD_HASH=\$2b\$12\$...`) in `.env.local` because Next.js expands `$` variables inside `.env*` files.
+   - Use the **raw** hash (`$2b$12$...`) in Vercel Project Settings.
+
 4. Generate a random 32+ character `AUTH_SECRET`:
 
    ```bash

@@ -67,10 +67,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <style
-          id="portfolio-theme-vars"
-          dangerouslySetInnerHTML={{ __html: themeCss }}
-        />
+        <style id="portfolio-theme-vars" dangerouslySetInnerHTML={{ __html: themeCss }} />
         {pairedTheme ? (
           <script
             dangerouslySetInnerHTML={{

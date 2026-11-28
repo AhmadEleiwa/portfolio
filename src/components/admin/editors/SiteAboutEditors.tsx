@@ -207,9 +207,7 @@ export function AboutEditor({ about, onChange, errors }: AboutEditorProps) {
           </span>
           <button
             type="button"
-            onClick={() =>
-              onChange({ ...about, paragraphs: [...about.paragraphs, ""] })
-            }
+            onClick={() => onChange({ ...about, paragraphs: [...about.paragraphs, ""] })}
             className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs text-[var(--text)] hover:border-[var(--text)]"
           >
             + Add sentence

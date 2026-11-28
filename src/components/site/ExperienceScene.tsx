@@ -68,7 +68,10 @@ export function ExperienceScene({
             <ul className="mt-6 space-y-2.5 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
               {item.bullets.map((bullet, idx) => (
                 <li key={idx} className="flex gap-3">
-                  <span aria-hidden="true" className="font-mono text-xs leading-6 opacity-60">
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-xs leading-6 opacity-60"
+                  >
                     —
                   </span>
                   <span>{bullet}</span>

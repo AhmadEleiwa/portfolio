@@ -1,10 +1,6 @@
 "use client";
 
-import type {
-  ContactConfig,
-  SectionSettings,
-  SeoConfig,
-} from "@/lib/validation/schemas";
+import type { ContactConfig, SectionSettings, SeoConfig } from "@/lib/validation/schemas";
 import { moveItem, reindexOrder } from "../listHelpers";
 import { FieldError } from "./SiteAboutEditors";
 
@@ -14,11 +10,7 @@ interface ContactEditorProps {
   errors: Record<string, string>;
 }
 
-export function ContactEditor({
-  contact,
-  onChange,
-  errors,
-}: ContactEditorProps) {
+export function ContactEditor({ contact, onChange, errors }: ContactEditorProps) {
   return (
     <section className="space-y-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
       <div>
@@ -134,9 +126,7 @@ export function ContactEditor({
           <input
             type="checkbox"
             checked={contact.showPhone}
-            onChange={(e) =>
-              onChange({ ...contact, showPhone: e.target.checked })
-            }
+            onChange={(e) => onChange({ ...contact, showPhone: e.target.checked })}
             className="h-4 w-4 accent-[var(--text)]"
           />
           <span>Show phone number publicly (off by default)</span>
@@ -253,9 +243,7 @@ export function SettingsEditor({
                   onClick={() =>
                     onChangeSettings({
                       ...sectionSettings,
-                      sections: reindexOrder(
-                        moveItem(sectionSettings.sections, idx, -1)
-                      ),
+                      sections: reindexOrder(moveItem(sectionSettings.sections, idx, -1)),
                     })
                   }
                   className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--muted)] disabled:opacity-35"
@@ -268,9 +256,7 @@ export function SettingsEditor({
                   onClick={() =>
                     onChangeSettings({
                       ...sectionSettings,
-                      sections: reindexOrder(
-                        moveItem(sectionSettings.sections, idx, 1)
-                      ),
+                      sections: reindexOrder(moveItem(sectionSettings.sections, idx, 1)),
                     })
                   }
                   className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--muted)] disabled:opacity-35"

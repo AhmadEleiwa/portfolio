@@ -12,12 +12,7 @@ interface ImageUploadFieldProps {
 }
 
 const MAX_BYTES = 4 * 1024 * 1024;
-const ALLOWED_TYPES = new Set([
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/avif",
-]);
+const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 
 export function ImageUploadField({
   id,

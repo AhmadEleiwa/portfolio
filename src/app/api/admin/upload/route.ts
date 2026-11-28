@@ -18,10 +18,7 @@ function matchesImageSignature(bytes: Uint8Array, mimeType: string): boolean {
   }
   if (mimeType === "image/png") {
     return (
-      bytes[0] === 0x89 &&
-      bytes[1] === 0x50 &&
-      bytes[2] === 0x4e &&
-      bytes[3] === 0x47
+      bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47
     );
   }
   if (mimeType === "image/webp") {

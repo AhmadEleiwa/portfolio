@@ -15,9 +15,7 @@ export function revalidatePortfolio(): void {
   revalidatePath("/sitemap.xml");
 }
 
-export async function saveDraftContent(
-  draft: PortfolioContent
-): Promise<StoreData> {
+export async function saveDraftContent(draft: PortfolioContent): Promise<StoreData> {
   const validated = portfolioContentSchema.parse(draft);
   const adapter = getStorageAdapter();
   const current = await adapter.readStore();

@@ -3,8 +3,7 @@ import bcrypt from "bcryptjs";
 
 const GENERIC_LOGIN_ERROR = "Invalid email or password";
 // Pre-computed structural bcrypt hash (cost 12) used solely to equalize timing when env is missing or email mismatches.
-const DUMMY_BCRYPT_HASH =
-  "$2b$12$C6UzMDM.H6dfI/f/IKcEe.9S0d9B4L4m3c9j0qR4Q7a6bW5eU8G2i";
+const DUMMY_BCRYPT_HASH = "$2b$12$C6UzMDM.H6dfI/f/IKcEe.9S0d9B4L4m3c9j0qR4Q7a6bW5eU8G2i";
 
 function constantTimeEmailMatch(provided: string, expected: string): boolean {
   const a = createHash("sha256").update(provided.trim().toLowerCase()).digest();
@@ -66,8 +65,7 @@ export function getClientIp(headers: Headers): string {
 export function isSameOriginRequest(request: Request): boolean {
   const origin = request.headers.get("origin");
   const referer = request.headers.get("referer");
-  const host =
-    request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
 
   if (!host) return false;
 

@@ -16,11 +16,7 @@ interface ProjectsEditorProps {
   errors: Record<string, string>;
 }
 
-export function ProjectsEditor({
-  projects,
-  onChange,
-  errors,
-}: ProjectsEditorProps) {
+export function ProjectsEditor({ projects, onChange, errors }: ProjectsEditorProps) {
   function updateAt(index: number, patch: Partial<ProjectItem>) {
     const next = projects.map((item, i) => (i === index ? { ...item, ...patch } : item));
     onChange(next);
@@ -131,9 +127,7 @@ export function ProjectsEditor({
                 </label>
                 <select
                   value={project.tag}
-                  onChange={(e) =>
-                    updateAt(index, { tag: e.target.value as ProjectTag })
-                  }
+                  onChange={(e) => updateAt(index, { tag: e.target.value as ProjectTag })}
                   className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus:border-[var(--text)] focus:outline-none"
                 >
                   <option value="ai">AI</option>
@@ -360,9 +354,7 @@ export function ExperienceEditor({
                 </span>
                 <button
                   type="button"
-                  onClick={() =>
-                    updateAt(index, { bullets: [...item.bullets, ""] })
-                  }
+                  onClick={() => updateAt(index, { bullets: [...item.bullets, ""] })}
                   className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs text-[var(--text)]"
                 >
                   + Add bullet
@@ -396,9 +388,7 @@ export function ExperienceEditor({
                       Del
                     </button>
                   </div>
-                  <FieldError
-                    message={errors[`experience.${index}.bullets.${bIdx}`]}
-                  />
+                  <FieldError message={errors[`experience.${index}.bullets.${bIdx}`]} />
                 </div>
               ))}
             </div>
@@ -415,11 +405,7 @@ interface CoursesEditorProps {
   errors: Record<string, string>;
 }
 
-export function CoursesEditor({
-  courses,
-  onChange,
-  errors,
-}: CoursesEditorProps) {
+export function CoursesEditor({ courses, onChange, errors }: CoursesEditorProps) {
   function updateAt(index: number, patch: Partial<CourseItem>) {
     onChange(courses.map((item, i) => (i === index ? { ...item, ...patch } : item)));
   }
@@ -444,9 +430,7 @@ export function CoursesEditor({
     <section className="space-y-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-heading text-xl font-medium text-[var(--text)]">
-            Courses
-          </h2>
+          <h2 className="font-heading text-xl font-medium text-[var(--text)]">Courses</h2>
           <p className="mt-1 text-sm text-[var(--muted)]">
             Certifications and training programs.
           </p>

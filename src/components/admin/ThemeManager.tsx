@@ -66,9 +66,7 @@ export function ThemeManager({
     themes.find((t) => t.id === selectedThemeId) ?? themes[0] ?? WARM_PAPER_THEME;
 
   function updateSelectedTheme(updater: (prev: ThemeDefinition) => ThemeDefinition) {
-    setThemes((prev) =>
-      prev.map((t) => (t.id === selectedTheme.id ? updater(t) : t))
-    );
+    setThemes((prev) => prev.map((t) => (t.id === selectedTheme.id ? updater(t) : t)));
   }
 
   function updateToken(key: keyof ThemeTokens, value: string) {
@@ -98,9 +96,9 @@ export function ThemeManager({
 
   function deleteTheme(id: string) {
     if (themes.length <= 1 || id === activeThemeId) return;
-    const remaining = themes.filter((t) => t.id !== id).map((t) =>
-      t.pairedThemeId === id ? { ...t, pairedThemeId: null } : t
-    );
+    const remaining = themes
+      .filter((t) => t.id !== id)
+      .map((t) => (t.pairedThemeId === id ? { ...t, pairedThemeId: null } : t));
     setThemes(remaining);
     if (selectedThemeId === id) {
       setSelectedThemeId(activeThemeId);

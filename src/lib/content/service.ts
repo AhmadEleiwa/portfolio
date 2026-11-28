@@ -71,8 +71,7 @@ export function getVisibleSections(content: PortfolioContent): SectionConfig[] {
     projects: visibleProjects.length > 0,
     experience: visibleExperience.length > 0,
     courses: visibleCourses.length > 0,
-    contact:
-      Boolean(content.contact.email.trim()) || content.contact.links.length > 0,
+    contact: Boolean(content.contact.email.trim()) || content.contact.links.length > 0,
   };
 
   return [...content.sectionSettings.sections]

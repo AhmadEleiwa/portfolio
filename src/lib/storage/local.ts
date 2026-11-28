@@ -36,9 +36,11 @@ export function createLocalStorageAdapter(
   options: LocalStorageOptions = {}
 ): StorageAdapter {
   const storeFilePath =
-    options.storeFilePath ?? path.join(/*turbopackIgnore: true*/ process.cwd(), ".data", "store.json");
+    options.storeFilePath ??
+    path.join(/*turbopackIgnore: true*/ process.cwd(), ".data", "store.json");
   const uploadsDir =
-    options.uploadsDir ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "uploads");
+    options.uploadsDir ??
+    path.join(/*turbopackIgnore: true*/ process.cwd(), "public", "uploads");
 
   return {
     mode: "local",
@@ -63,7 +65,11 @@ export function createLocalStorageAdapter(
         recursive: true,
       });
       const tmpPath = `${storeFilePath}.${randomUUID()}.tmp`;
-      await fs.writeFile(/*turbopackIgnore: true*/ tmpPath, JSON.stringify(validated, null, 2), "utf-8");
+      await fs.writeFile(
+        /*turbopackIgnore: true*/ tmpPath,
+        JSON.stringify(validated, null, 2),
+        "utf-8"
+      );
       await fs.rename(/*turbopackIgnore: true*/ tmpPath, storeFilePath);
     },
 

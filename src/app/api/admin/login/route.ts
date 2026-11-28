@@ -1,8 +1,5 @@
 import { NextResponse } from "next/server";
-import {
-  getSessionCookieOptions,
-  SESSION_COOKIE_NAME,
-} from "@/lib/auth/cookies";
+import { getSessionCookieOptions, SESSION_COOKIE_NAME } from "@/lib/auth/cookies";
 import {
   getClientIp,
   isSameOriginRequest,
@@ -58,10 +55,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const result = await verifyAdminCredentials(
-    parsed.data.email,
-    parsed.data.password
-  );
+  const result = await verifyAdminCredentials(parsed.data.email, parsed.data.password);
 
   if (!result.ok) {
     return NextResponse.json({ error: result.error }, { status: 401 });

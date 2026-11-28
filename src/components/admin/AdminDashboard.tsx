@@ -8,15 +8,8 @@ import {
   type StoreData,
 } from "@/lib/validation/schemas";
 import { AdminNav } from "./AdminNav";
-import {
-  ContactEditor,
-  SettingsEditor,
-} from "./editors/ContactSettingsEditors";
-import {
-  CoursesEditor,
-  ExperienceEditor,
-  ProjectsEditor,
-} from "./editors/ListEditors";
+import { ContactEditor, SettingsEditor } from "./editors/ContactSettingsEditors";
+import { CoursesEditor, ExperienceEditor, ProjectsEditor } from "./editors/ListEditors";
 import { AboutEditor, SiteEditor } from "./editors/SiteAboutEditors";
 
 type EditorTab =
@@ -45,10 +38,7 @@ interface AdminDashboardProps {
   adminEmail: string;
 }
 
-export function AdminDashboard({
-  initialStore,
-  adminEmail,
-}: AdminDashboardProps) {
+export function AdminDashboard({ initialStore, adminEmail }: AdminDashboardProps) {
   const initialDraft = initialStore.draftContent ?? initialStore.content;
   const [content, setContent] = useState<PortfolioContent>(initialDraft);
   const [publishedContent, setPublishedContent] = useState<PortfolioContent>(
@@ -60,9 +50,9 @@ export function AdminDashboard({
   const [lastPublishedAt, setLastPublishedAt] = useState(initialStore.updatedAt);
   const [activeTab, setActiveTab] = useState<EditorTab>("overview");
 
-  const [draftState, setDraftState] = useState<
-    "idle" | "saving" | "saved" | "error"
-  >(initialStore.draftContent ? "saved" : "idle");
+  const [draftState, setDraftState] = useState<"idle" | "saving" | "saved" | "error">(
+    initialStore.draftContent ? "saved" : "idle"
+  );
   const [publishStatus, setPublishStatus] = useState<string | null>(null);
   const [publishing, setPublishing] = useState(false);
 
@@ -335,9 +325,7 @@ export function AdminDashboard({
         {activeTab === "experience" ? (
           <ExperienceEditor
             experience={content.experience}
-            onChange={(experience) =>
-              setContent((prev) => ({ ...prev, experience }))
-            }
+            onChange={(experience) => setContent((prev) => ({ ...prev, experience }))}
             errors={validationErrors}
           />
         ) : null}

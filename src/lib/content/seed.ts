@@ -1,5 +1,9 @@
 import { DEFAULT_THEMES, WARM_PAPER_THEME } from "@/lib/theme/defaults";
-import { STORE_VERSION, type PortfolioContent, type StoreData } from "@/lib/validation/schemas";
+import {
+  STORE_VERSION,
+  type PortfolioContent,
+  type StoreData,
+} from "@/lib/validation/schemas";
 
 export const DEFAULT_CONTENT: PortfolioContent = {
   site: {

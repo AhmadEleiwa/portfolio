@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ahmad Ilawa — Personal Portfolio & Admin Dashboard
 
-## Getting Started
+A minimal, full-viewport portfolio website and authenticated admin dashboard built with **Next.js (App Router)**, **TypeScript (strict)**, **Tailwind CSS**, **zod**, **jose**, **bcryptjs**, **Upstash Redis**, and **Vercel Blob**.
 
-First, run the development server:
+## Architecture Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- `src/app/` — Public portfolio (`/`), `sitemap.xml`, `robots.txt`, and server-rendered theme tokens.
+- `src/app/admin/` — Protected admin dashboard (`/admin`), login (`/admin/login`), and theme manager (`/admin/theme`).
+- `src/app/api/admin/` — Route Handlers for auth (`login`, `logout`), content drafts/publishing (`content`), theme persistence (`themes`), and image uploads (`upload`).
+- `src/proxy.ts` — Next.js 16 request proxy guarding `/admin/*` and `/api/admin/*` routes.
+- `src/lib/auth/` — JWT signing/verification (`jose`), constant-time email + `bcrypt` password verification, cookie helpers, and origin checks.
+- `src/lib/storage/` — Storage interface with automatic selection between Upstash Redis + Vercel Blob (production) and `.data/store.json` + `public/uploads` (local development fallback).
+- `src/lib/theme/` — Built-in themes (`Warm Paper` and `Ink`), CSS variable generation, and WCAG AA contrast checker.
+- `src/lib/validation/` — Versioned `zod` schemas for content, themes, settings, and auth inputs.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Install dependencies:
 
-## Learn More
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. Copy `.env.example` to `.env.local`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   cp .env.example .env.local
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. Generate a bcrypt password hash for your admin account:
 
-## Deploy on Vercel
+   ```bash
+   npx tsx scripts/hash-password.ts
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Generate a random 32+ character `AUTH_SECRET`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   openssl rand -base64 32
+   ```
+
+5. Fill `.env.local` with your `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `AUTH_SECRET`. Leave the Upstash and Vercel Blob variables empty locally to automatically use the local JSON adapter (`.data/store.json` and `public/uploads/`).
+
+6. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+7. Visit `http://localhost:3000` for the public site and `http://localhost:3000/admin` for the dashboard.
+
+---
+
+## Environment Variables
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `ADMIN_EMAIL` | Yes (for `/admin`) | Email address allowed to sign in to the admin dashboard. |
+| `ADMIN_PASSWORD_HASH` | Yes (for `/admin`) | Bcrypt hash generated via `npx tsx scripts/hash-password.ts`. |
+| `AUTH_SECRET` | Yes (for `/admin`) | Random string (at least 32 characters) used to sign HS256 session JWTs. |
+| `UPSTASH_REDIS_REST_URL` | Production | Upstash Redis REST endpoint for storing content, themes, and rate limits. |
+| `UPSTASH_REDIS_REST_TOKEN` | Production | Upstash Redis REST token. |
+| `BLOB_READ_WRITE_TOKEN` | Production | Vercel Blob token for uploading hero and project images. |
+| `NEXT_PUBLIC_SITE_URL` | Optional | Canonical origin (e.g. `https://ahmadilawa.dev`) for Open Graph, `sitemap.xml`, and `robots.txt`. |
+
+### Changing the Admin Password
+
+Passwords are never stored in the database or source code. To change your admin password:
+
+1. Run `npx tsx scripts/hash-password.ts` and enter the new password.
+2. Update `ADMIN_PASSWORD_HASH` in `.env.local` (locally) or in **Vercel Project Settings -> Environment Variables** (production).
+3. Redeploy on Vercel for the updated environment variable to take effect.
+
+---
+
+## Creating Upstash Redis & Vercel Blob on Vercel
+
+1. Open your project in the **Vercel Dashboard**.
+2. Go to **Storage -> Create Database / Store**:
+   - **Upstash Redis** (or Marketplace -> Upstash -> Redis): create a database and connect it to your Vercel project. Confirm `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are added to your project's Environment Variables.
+   - **Vercel Blob**: create a Blob store and connect it to your project. Confirm `BLOB_READ_WRITE_TOKEN` is added to your Environment Variables.
+3. Add `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `AUTH_SECRET`, and `NEXT_PUBLIC_SITE_URL` under **Settings -> Environment Variables** for **Production** (and **Preview** if desired).
+
+---
+
+## Deploying to Vercel
+
+1. Push this repository to GitHub/GitLab/Bitbucket.
+2. Import the repository into Vercel (framework preset: **Next.js**).
+3. Configure the environment variables listed above and connect Upstash Redis + Vercel Blob.
+4. Click **Deploy**.
+5. Once deployed, visit `/admin`, sign in, upload your portrait photo, and publish any content updates (changes take effect immediately via `revalidateTag` / `revalidatePath` without redeploying).
+
+---
+
+## Scripts
+
+- `npm run dev` — Start local Next.js dev server
+- `npm run build` — Production build
+- `npm run typecheck` — Run `tsc --noEmit`
+- `npm run lint` — Run ESLint
+- `npm run format:check` — Run Prettier check
+- `npm test` — Run Vitest unit tests
+
+---
+
+## Engineering & Product Decisions
+
+1. **Next.js 16 `src/proxy.ts` over deprecated `middleware.ts`**: Next.js 16 deprecated the `middleware.ts` convention in favor of `src/proxy.ts` exporting `proxy()`. The route matcher protects `/admin/*` and `/api/admin/*`, and every admin API route and server action also re-verifies the JWT session server-side.
+2. **Next.js 16 Cache Components (`'use cache'`) + instant revalidation**: Public reads go through `getPublicPortfolioState()` tagged with `portfolio`. Publishing content or updating themes calls `revalidateTag("portfolio", { expire: 0 })`, `revalidatePath("/")`, and `revalidatePath("/sitemap.xml")` so updates appear immediately without redeploying.
+3. **Hero photo placeholder before upload**: While `site.photoUrl` is empty, the Hero renders a minimal circular monogram (`AI`) with a 1px border instead of stock art or broken image tags.
+4. **Project `"web"` tag option**: Alongside `"ai"` and `"game"` (Godot), projects support a neutral `"web"` tag so non-AI projects like CandySweet and POS System display cleanly without mislabeling them as AI. All project tags remain editable in the dashboard.
+5. **Accessible list reordering**: Projects, experience roles, courses, taglines, links, and section order use explicit Up/Down buttons alongside show/hide and delete controls so reordering works identically on desktop, mobile touchscreens, and keyboards.
+6. **Zero-FOUC paired light/dark visitor toggle**: Theme CSS variables are rendered into `<head>` on the server (`#portfolio-theme-vars`). When an active theme specifies `pairedThemeId` (e.g., `Warm Paper` <-> `Ink`), paired CSS variables are emitted under `html[data-visitor-theme="paired"]` and a tiny pre-paint script restores the visitor's choice before first paint. Themes with no `pairedThemeId` hide the toggle.
+7. **Image upload validation**: `/api/admin/upload` checks both `File.type` and binary magic bytes (JPEG, PNG, WebP, AVIF) with a 4 MB cap before delegating to Vercel Blob (production) or `public/uploads` (dev).
+8. **Production filesystem write guard**: `createLocalStorageAdapter` explicitly throws on writes when `VERCEL=1` or `NODE_ENV=production`, ensuring serverless deployments never attempt filesystem writes.

@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { ThemeManager } from "@/components/admin/ThemeManager";
 import { getAdminSession } from "@/lib/auth/session";
 import { getAdminStoreData } from "@/lib/content/service";
 
 async function ThemeManagerLoader() {
+  await connection();
   const session = await getAdminSession();
   if (!session) {
     redirect("/admin/login");

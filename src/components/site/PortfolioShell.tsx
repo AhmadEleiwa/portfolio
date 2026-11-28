@@ -50,6 +50,7 @@ export function PortfolioShell({
         siteName={content.site.name}
         sections={visibleSections}
         hasPairedTheme={Boolean(pairedTheme)}
+        activeThemeName={activeTheme.name}
         isDefaultDark={activeTheme.isDark}
         pairedThemeName={pairedTheme?.name}
       />

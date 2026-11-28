@@ -63,6 +63,8 @@ function ProjectCard({
           <img
             src={project.mediaUrl}
             alt={isPeek ? "" : project.title}
+            loading={isPeek ? "lazy" : "eager"}
+            decoding="async"
             className="h-full w-full object-cover"
           />
         ) : (

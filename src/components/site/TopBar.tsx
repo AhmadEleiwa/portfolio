@@ -7,6 +7,7 @@ interface TopBarProps {
   siteName: string;
   sections: SectionConfig[];
   hasPairedTheme: boolean;
+  activeThemeName: string;
   isDefaultDark: boolean;
   pairedThemeName?: string;
 }
@@ -30,6 +31,7 @@ export function TopBar({
   siteName,
   sections,
   hasPairedTheme,
+  activeThemeName,
   isDefaultDark,
   pairedThemeName,
 }: TopBarProps) {
@@ -42,13 +44,18 @@ export function TopBar({
 
   useEffect(() => {
     if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [menuOpen]);
 
   function toggleVisitorTheme() {
@@ -71,9 +78,7 @@ export function TopBar({
   }
 
   const nextThemeLabel = usingPaired
-    ? isDefaultDark
-      ? "Dark"
-      : "Light"
+    ? activeThemeName || (isDefaultDark ? "Dark" : "Light")
     : pairedThemeName || (isDefaultDark ? "Light" : "Dark");
 
   return (

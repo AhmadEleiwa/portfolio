@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CarouselControls } from "@/components/ui/CarouselControls";
 import { CarouselSwap } from "@/components/ui/CarouselSwap";
 import { SceneReveal } from "@/components/ui/SceneReveal";
@@ -133,16 +133,26 @@ export function CoursesScene({
   label = "Courses",
 }: CoursesSceneProps) {
   const [viewingCourse, setViewingCourse] = useState<CourseItem | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!viewingCourse) return;
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setViewingCourse(null);
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      previousFocus?.focus?.();
+    };
   }, [viewingCourse]);
 
   const {
@@ -257,9 +267,10 @@ export function CoursesScene({
                   Open in new tab
                 </a>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setViewingCourse(null)}
-                  className="rounded-xl bg-[var(--inverse-bg)] px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[var(--inverse-text)] hover:opacity-90"
+                  className="rounded-xl bg-[var(--inverse-bg)] px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[var(--inverse-text)] hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)]"
                 >
                   Close
                 </button>

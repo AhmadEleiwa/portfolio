@@ -359,7 +359,7 @@ export function ThemeManager({
                   }
                   className="h-4 w-4 accent-[var(--text)]"
                 />
-                <span>Dark palette</span>
+                <span>Dark palette (visitor toggle label)</span>
               </label>
             </div>
 

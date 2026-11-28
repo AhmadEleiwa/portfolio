@@ -31,6 +31,8 @@ export function HeroScene({ site, nextSectionId }: HeroSceneProps) {
                 alt={site.name}
                 width={128}
                 height={128}
+                decoding="async"
+                fetchPriority="high"
                 className="h-full w-full object-cover"
               />
             ) : (

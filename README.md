@@ -45,7 +45,7 @@ A minimal, full-viewport portfolio website and authenticated admin dashboard bui
    openssl rand -base64 32
    ```
 
-5. Fill `.env.local` with your `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `AUTH_SECRET`. Leave the Upstash and Vercel Blob variables empty locally to automatically use the local JSON adapter (`.data/store.json` and `public/uploads/`).
+5. Fill `.env.local` with your `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `AUTH_SECRET`. Leave the Redis and Vercel Blob variables empty locally to automatically use the local JSON adapter (`.data/store.json` and `public/uploads/`). The app accepts either `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` (checked first) or `KV_REST_API_URL` + `KV_REST_API_TOKEN` for Redis.
 
 6. Start the development server:
 
@@ -72,9 +72,11 @@ A minimal, full-viewport portfolio website and authenticated admin dashboard bui
 | `ADMIN_EMAIL` | Yes (for `/admin`) | Email address allowed to sign in to the admin dashboard. |
 | `ADMIN_PASSWORD_HASH` | Yes (for `/admin`) | Bcrypt hash generated via `npx tsx scripts/hash-password.ts`. |
 | `AUTH_SECRET` | Yes (for `/admin`) | Random string (at least 32 characters) used to sign HS256 session JWTs. |
-| `UPSTASH_REDIS_REST_URL` | Production | Upstash Redis REST endpoint for storing content, themes, and rate limits. |
-| `UPSTASH_REDIS_REST_TOKEN` | Production | Upstash Redis REST token. |
-| `BLOB_READ_WRITE_TOKEN` | Production | Vercel Blob token for uploading hero and project images. |
+| `UPSTASH_REDIS_REST_URL` | Production (option A) | Upstash Redis REST endpoint. Set together with `UPSTASH_REDIS_REST_TOKEN`. Takes priority over the KV pair below. |
+| `UPSTASH_REDIS_REST_TOKEN` | Production (option A) | Upstash Redis REST token. Must be a **read-write** token. |
+| `KV_REST_API_URL` | Production (option B) | Vercel KV (Upstash-compatible) REST endpoint. Used when the `UPSTASH_REDIS_REST_*` pair is absent. |
+| `KV_REST_API_TOKEN` | Production (option B) | Vercel KV REST token. Must be the **read-write** token — do **not** use `KV_REST_API_READ_ONLY_TOKEN`. |
+| `BLOB_READ_WRITE_TOKEN` | Production | Vercel Blob **read-write** token for uploading hero and project images. |
 | `NEXT_PUBLIC_SITE_URL` | Optional | Canonical origin (e.g. `https://ahmadilawa.dev`) for Open Graph, `sitemap.xml`, and `robots.txt`. |
 
 ### Changing the Admin Password
@@ -91,8 +93,9 @@ Passwords are never stored in the database or source code. To change your admin 
 
 1. Open your project in the **Vercel Dashboard**.
 2. Go to **Storage -> Create Database / Store**:
-   - **Upstash Redis** (or Marketplace -> Upstash -> Redis): create a database and connect it to your Vercel project. Confirm `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are added to your project's Environment Variables.
-   - **Vercel Blob**: create a Blob store and connect it to your project. Confirm `BLOB_READ_WRITE_TOKEN` is added to your Environment Variables.
+   - **Vercel KV** (Upstash Redis under the hood): click **Create → KV** and connect it to your project. Vercel automatically adds `KV_REST_API_URL`, `KV_REST_API_TOKEN`, `KV_REST_API_READ_ONLY_TOKEN`, `KV_URL`, and `REDIS_URL`. The app reads `KV_REST_API_URL` and `KV_REST_API_TOKEN` (the read-write pair). **Do not use `KV_REST_API_READ_ONLY_TOKEN` — it cannot write.**
+   - Alternatively, if you provisioned an **Upstash Redis** database directly (e.g. via the Upstash dashboard), confirm `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are added. This pair takes priority over the KV pair.
+   - **Vercel Blob**: click **Create → Blob Store** and connect it to your project. Confirm **`BLOB_READ_WRITE_TOKEN`** is added. This must be the **read-write** token (not `BLOB_STORE_ID` or `BLOB_WEBHOOK_PUBLIC_KEY`).
 3. Add `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `AUTH_SECRET`, and `NEXT_PUBLIC_SITE_URL` under **Settings -> Environment Variables** for **Production** (and **Preview** if desired).
 
 ---
@@ -129,4 +132,4 @@ Passwords are never stored in the database or source code. To change your admin 
 5. **Accessible list reordering**: Projects, experience roles, courses, taglines, links, and section order use explicit Up/Down buttons alongside show/hide and delete controls so reordering works identically on desktop, mobile touchscreens, and keyboards.
 6. **Zero-FOUC paired light/dark visitor toggle**: Theme CSS variables are rendered into `<head>` on the server (`#portfolio-theme-vars`). When an active theme specifies `pairedThemeId` (e.g., `Warm Paper` <-> `Ink`), paired CSS variables are emitted under `html[data-visitor-theme="paired"]` and a tiny pre-paint script restores the visitor's choice before first paint. Themes with no `pairedThemeId` hide the toggle.
 7. **Image upload validation**: `/api/admin/upload` checks both `File.type` and binary magic bytes (JPEG, PNG, WebP, AVIF) with a 4 MB cap before delegating to Vercel Blob (production) or `public/uploads` (dev).
-8. **Production filesystem write guard**: `createLocalStorageAdapter` explicitly throws on writes when `VERCEL=1` or `NODE_ENV=production`, ensuring serverless deployments never attempt filesystem writes.
+8. **Production filesystem write guard**: `createLocalStorageAdapter` explicitly throws on writes when `VERCEL=1` or `NODE_ENV=production` and neither a Redis credential pair (`UPSTASH_REDIS_REST_*` or `KV_REST_API_*`) nor the Blob token is configured, ensuring serverless deployments never attempt filesystem writes.

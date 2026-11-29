@@ -21,9 +21,23 @@ const memoryBuckets = new Map<string, RateBucket>();
 
 function assertWritableEnvironment() {
   if (process.env.VERCEL === "1" || process.env.NODE_ENV === "production") {
-    throw new Error(
-      "Local filesystem writes are disabled in production. Configure UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, and BLOB_READ_WRITE_TOKEN."
+    // If a Redis REST pair is present the app should have used the Upstash
+    // adapter, not this local one.  Give a clear hint for both pairs.
+    const hasUpstash = Boolean(
+      process.env.UPSTASH_REDIS_REST_URL?.trim() &&
+        process.env.UPSTASH_REDIS_REST_TOKEN?.trim()
     );
+    const hasKv = Boolean(
+      process.env.KV_REST_API_URL?.trim() &&
+        process.env.KV_REST_API_TOKEN?.trim()
+    );
+    if (!hasUpstash && !hasKv) {
+      throw new Error(
+        "Local filesystem writes are disabled in production. " +
+          "Configure UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN " +
+          "(or KV_REST_API_URL + KV_REST_API_TOKEN), and BLOB_READ_WRITE_TOKEN."
+      );
+    }
   }
 }
 

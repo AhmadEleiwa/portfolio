@@ -36,15 +36,37 @@ export interface UpstashAdapterDeps {
   blob?: BlobLike;
 }
 
+/**
+ * Resolve Redis REST credentials.
+ * Priority: UPSTASH_REDIS_REST_* → KV_REST_API_* (Vercel KV).
+ * Uses only literal process.env.NAME accesses (no dynamic keys).
+ */
+function resolveRedisCredentials(): { url: string; token: string } {
+  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (upstashUrl && upstashToken) {
+    return { url: upstashUrl, token: upstashToken };
+  }
+
+  const kvUrl = process.env.KV_REST_API_URL?.trim();
+  const kvToken = process.env.KV_REST_API_TOKEN?.trim();
+  if (kvUrl && kvToken) {
+    return { url: kvUrl, token: kvToken };
+  }
+
+  throw new Error(
+    "Redis credentials are not configured. " +
+      "Set UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN, " +
+      "or KV_REST_API_URL + KV_REST_API_TOKEN."
+  );
+}
+
 export function createUpstashStorageAdapter(
   deps: UpstashAdapterDeps = {}
 ): StorageAdapter {
   const redis: RedisLike =
     deps.redis ??
-    new Redis({
-      url: process.env.UPSTASH_REDIS_REST_URL!,
-      token: process.env.UPSTASH_REDIS_REST_TOKEN!,
-    });
+    new Redis(resolveRedisCredentials());
 
   const blob: BlobLike = deps.blob ?? {
     async put(pathname, body, options) {

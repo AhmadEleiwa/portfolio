@@ -36,9 +36,10 @@ const TABS: Array<{ id: EditorTab; label: string }> = [
 interface AdminDashboardProps {
   initialStore: StoreData;
   adminEmail: string;
+  storageMode?: string;
 }
 
-export function AdminDashboard({ initialStore, adminEmail }: AdminDashboardProps) {
+export function AdminDashboard({ initialStore, adminEmail, storageMode }: AdminDashboardProps) {
   const initialDraft = initialStore.draftContent ?? initialStore.content;
   const [content, setContent] = useState<PortfolioContent>(initialDraft);
   const [publishedContent, setPublishedContent] = useState<PortfolioContent>(
@@ -292,9 +293,22 @@ export function AdminDashboard({ initialStore, adminEmail }: AdminDashboardProps
                 Theme Manager
               </span>
               <span className="mt-1.5 font-mono text-xs text-[var(--muted)]">
-                Colors, fonts, contrast & live preview
+                Colors, fonts, contrast &amp; live preview
               </span>
             </Link>
+
+            <div className="flex flex-col items-start rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5">
+              <span className="font-heading text-lg font-medium text-[var(--text)]">
+                Environment
+              </span>
+              <span className="mt-1.5 font-mono text-xs text-[var(--muted)]">
+                Storage: {storageMode ?? "local"}
+              </span>
+              <ul className="mt-3 space-y-1 font-mono text-xs text-[var(--muted)]">
+                <li>Redis: UPSTASH_REDIS_REST_URL/TOKEN or KV_REST_API_URL/TOKEN</li>
+                <li>Blobs: BLOB_READ_WRITE_TOKEN</li>
+              </ul>
+            </div>
           </div>
         ) : null}
 

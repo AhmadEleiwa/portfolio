@@ -6,9 +6,41 @@ interface AboutSceneProps {
   label?: string;
 }
 
-const AI_SKILL_PATTERN = /python|rag|llm|vector|fastapi|ai|ml|mistral|vision|embedding/i;
+const AI_SKILL_PATTERN =
+  /\b(python|rag|llm|llms|vector|fastapi|ai|ml|mistral|vision|embedding|embeddings|agent|agents|eval|evals|langchain|langgraph|openai|gemini|pytorch|huggingface)\b|vector databases|computer vision|llm integration/i;
+const INFRA_SKILL_PATTERN =
+  /\b(supabase|postgres|postgresql|mongo|mongodb|redis|aws|ec2|vercel|cloudflare|cloudinary|docker|git|github|postman|ci|cd|linux|upstash|firebase)\b/i;
+
+function groupSkills(skills: string[]) {
+  const ai: string[] = [];
+  const fullStack: string[] = [];
+  const infra: string[] = [];
+
+  for (const skill of skills) {
+    if (AI_SKILL_PATTERN.test(skill)) {
+      ai.push(skill);
+    } else if (INFRA_SKILL_PATTERN.test(skill)) {
+      infra.push(skill);
+    } else {
+      fullStack.push(skill);
+    }
+  }
+
+  return [
+    { id: "ai", title: "AI, RAG & Agents", accent: "ai" as const, items: ai },
+    {
+      id: "fullstack",
+      title: "Full-Stack Product",
+      accent: "default" as const,
+      items: fullStack,
+    },
+    { id: "infra", title: "Data & Cloud Infra", accent: "game" as const, items: infra },
+  ].filter((group) => group.items.length > 0);
+}
 
 export function AboutScene({ about, label = "About" }: AboutSceneProps) {
+  const skillGroups = groupSkills(about.skills);
+
   return (
     <section
       id="about"
@@ -44,63 +76,74 @@ export function AboutScene({ about, label = "About" }: AboutSceneProps) {
         <div className="mt-8 grid gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 transition-colors duration-200 hover:border-[var(--accent-ai)]">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
-              Degree
+              Core Edge
             </p>
             <p className="mt-1 text-sm font-medium text-[var(--text)]">
-              B.Sc. Computer Systems Engineering
-            </p>
-            <p className="mt-0.5 font-mono text-[11px] text-[var(--muted)]">
-              AAUP · July 2024
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 transition-colors duration-200 hover:border-[var(--accent-ai)]">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
-              Focus
-            </p>
-            <p className="mt-1 text-sm font-medium text-[var(--text)]">
-              Full-Stack, RAG & LLMs
+              RAG, Multi-Tool Agents & LLMs
             </p>
             <p className="mt-0.5 font-mono text-[11px] text-[var(--accent-ai)]">
-              Production AI Systems
+              Grounded Production AI
             </p>
           </div>
 
           <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 transition-colors duration-200 hover:border-[var(--accent-game)]">
             <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
-              Based in
+              Delivery
             </p>
             <p className="mt-1 text-sm font-medium text-[var(--text)]">
-              Jenin, Palestine
+              0-to-1 Full-Stack Products
             </p>
             <p className="mt-0.5 font-mono text-[11px] text-[var(--accent-game)]">
-              Software & AI Systems
+              TypeScript · React · FastAPI
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-3 transition-colors duration-200 hover:border-[var(--accent-ai)]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
+              Foundation
+            </p>
+            <p className="mt-1 text-sm font-medium text-[var(--text)]">
+              B.Sc. Computer Systems Eng.
+            </p>
+            <p className="mt-0.5 font-mono text-[11px] text-[var(--muted)]">
+              AAUP · Jenin · Remote Ready
             </p>
           </div>
         </div>
 
-        {about.skills.length > 0 ? (
-          <div className="mt-9">
-            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
-              Technical Stack
+        {skillGroups.length > 0 ? (
+          <div className="mt-9 space-y-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
+              Technical Stack by Layer
             </p>
-            <ul className="flex flex-wrap gap-2" aria-label="Technical skills">
-              {about.skills.map((skill) => {
-                const isAiSkill = AI_SKILL_PATTERN.test(skill);
-                return (
-                  <li
-                    key={skill}
-                    className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
-                      isAiSkill
-                        ? "tint-ai border-[var(--accent-ai)]/30 text-[var(--accent-ai)] hover:border-[var(--accent-ai)]"
-                        : "border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--text)]"
-                    }`}
-                  >
-                    {skill}
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {skillGroups.map((group) => (
+                <div
+                  key={group.id}
+                  className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4"
+                >
+                  <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted)]">
+                    {group.title}
+                  </p>
+                  <ul className="flex flex-wrap gap-1.5" aria-label={group.title}>
+                    {group.items.map((skill) => (
+                      <li
+                        key={skill}
+                        className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors duration-200 ${
+                          group.accent === "ai"
+                            ? "tint-ai border-[var(--accent-ai)]/30 text-[var(--accent-ai)]"
+                            : group.accent === "game"
+                              ? "tint-game border-[var(--accent-game)]/25 text-[var(--text)]"
+                              : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)]"
+                        }`}
+                      >
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         ) : null}
       </SceneReveal>

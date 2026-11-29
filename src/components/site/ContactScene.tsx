@@ -1,17 +1,36 @@
+"use client";
+
+import { useState } from "react";
 import { SceneReveal } from "@/components/ui/SceneReveal";
 import type { ContactConfig } from "@/lib/validation/schemas";
 
 interface ContactSceneProps {
   contact: ContactConfig;
   siteName: string;
+  availability?: string;
+  resumeUrl?: string;
   label?: string;
 }
 
 export function ContactScene({
   contact,
   siteName,
+  availability,
+  resumeUrl,
   label = "Find me",
 }: ContactSceneProps) {
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard failures in restricted contexts
+    }
+  }
+
   return (
     <footer
       id="contact"
@@ -32,18 +51,34 @@ export function ContactScene({
           </p>
         </div>
 
-        <a
-          href={`mailto:${contact.email}`}
-          className="inline-block break-all font-heading text-2xl font-medium tracking-tight underline-offset-8 transition-colors duration-200 hover:text-[var(--accent-ai)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--inverse-text)] sm:text-4xl"
-        >
-          {contact.email}
-        </a>
+        {availability ? (
+          <p className="mb-4 font-mono text-xs uppercase tracking-[0.08em] text-[var(--accent-ai)]">
+            {availability}
+          </p>
+        ) : null}
+
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href={`mailto:${contact.email}`}
+            className="inline-block break-all font-heading text-2xl font-medium tracking-tight underline-offset-8 transition-colors duration-200 hover:text-[var(--accent-ai)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--inverse-text)] sm:text-4xl"
+          >
+            {contact.email}
+          </a>
+
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="rounded-xl border border-white/20 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] opacity-85 transition-all duration-200 hover:border-[var(--accent-ai)] hover:text-[var(--accent-ai)] hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--inverse-text)]"
+          >
+            {copied ? "Copied ✓" : "Copy"}
+          </button>
+        </div>
 
         {contact.showPhone && contact.phone ? (
           <p className="mt-4 font-mono text-sm opacity-80">{contact.phone}</p>
         ) : null}
 
-        {contact.links.length > 0 ? (
+        {contact.links.length > 0 || resumeUrl ? (
           <nav aria-label="External links" className="mt-10">
             <ul className="flex flex-wrap items-center gap-x-8 gap-y-3">
               {contact.links.map((item) => (
@@ -58,6 +93,18 @@ export function ContactScene({
                   </a>
                 </li>
               ))}
+              {resumeUrl ? (
+                <li>
+                  <a
+                    href={resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-sm underline-offset-4 opacity-85 transition-all duration-200 hover:text-[var(--accent-ai)] hover:underline hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--inverse-text)]"
+                  >
+                    Resume / CV
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </nav>
         ) : null}
@@ -65,7 +112,7 @@ export function ContactScene({
 
       <div className="mx-auto flex w-full max-w-3xl items-center justify-between border-t border-white/15 pt-6 font-mono text-xs opacity-65">
         <span>{siteName}</span>
-        <span>Jenin, Palestine</span>
+        <span>AI Engineer · Full-Stack</span>
       </div>
     </footer>
   );

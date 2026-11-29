@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { SectionConfig } from "@/lib/validation/schemas";
+import { OpenAssistantButton } from "./AssistantContext";
 
 interface TopBarProps {
   siteName: string;
@@ -84,25 +85,30 @@ export function TopBar({
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)] transition-colors duration-200">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
           <a
             href="#hero"
-            className="inline-flex items-center gap-2.5 font-heading text-sm font-medium tracking-tight text-[var(--text)] transition-colors duration-200 hover:text-[var(--accent-ai)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-heading text-sm font-medium tracking-tight text-[var(--text)] transition-colors duration-200 hover:text-[var(--accent-ai)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
           >
             <span
-              className="h-2 w-2 rounded-full bg-[var(--accent-ai)]"
+              className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-ai)]"
               aria-hidden="true"
             />
             <span>{siteName}</span>
           </a>
 
-          <div className="flex items-center gap-5">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+            <OpenAssistantButton
+              label="Ask AI"
+              className="tint-ai whitespace-nowrap rounded-full border border-[var(--accent-ai)]/35 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--accent-ai)] transition-colors duration-200 hover:border-[var(--accent-ai)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)] sm:px-3 sm:text-[11px] sm:tracking-[0.12em]"
+            />
+
             {hasPairedTheme ? (
               <button
                 type="button"
                 onClick={toggleVisitorTheme}
                 aria-label={`Switch to ${nextThemeLabel} theme`}
-                className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)] transition-colors duration-200 hover:border-[var(--accent-ai)] hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
+                className="whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted)] transition-colors duration-200 hover:border-[var(--accent-ai)] hover:text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)] sm:px-3 sm:text-[11px] sm:tracking-[0.12em]"
               >
                 {nextThemeLabel}
               </button>
@@ -113,7 +119,7 @@ export function TopBar({
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
               aria-controls="site-menu-overlay"
-              className="font-mono text-xs uppercase tracking-[0.12em] text-[var(--text)] underline-offset-4 transition-colors duration-200 hover:text-[var(--accent-ai)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)]"
+              className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--text)] underline-offset-4 transition-colors duration-200 hover:text-[var(--accent-ai)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--text)] sm:text-xs sm:tracking-[0.12em]"
             >
               {menuOpen ? "Close" : "Menu"}
             </button>

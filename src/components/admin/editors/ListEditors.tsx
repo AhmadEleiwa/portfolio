@@ -29,10 +29,14 @@ export function ProjectsEditor({ projects, onChange, errors }: ProjectsEditorPro
         id: createClientId("proj"),
         title: "New Project",
         description: "Short one-line description.",
+        problem: "",
+        architecture: "",
+        metrics: [],
         tag: "ai",
         stack: ["TypeScript"],
         mediaUrl: "",
         link: "",
+        repoUrl: "",
         visible: true,
         order: projects.length,
       },
@@ -171,7 +175,7 @@ export function ProjectsEditor({ projects, onChange, errors }: ProjectsEditorPro
 
               <div>
                 <label className="mb-1 block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted)]">
-                  Project link
+                  Live demo / primary link
                 </label>
                 <input
                   type="text"
@@ -181,6 +185,69 @@ export function ProjectsEditor({ projects, onChange, errors }: ProjectsEditorPro
                   className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus:border-[var(--text)] focus:outline-none"
                 />
                 <FieldError message={errors[`projects.${index}.link`]} />
+              </div>
+
+              <div>
+                <label className="mb-1 block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted)]">
+                  GitHub repository URL (optional)
+                </label>
+                <input
+                  type="text"
+                  value={project.repoUrl}
+                  placeholder="https://github.com/..."
+                  onChange={(e) => updateAt(index, { repoUrl: e.target.value })}
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus:border-[var(--text)] focus:outline-none"
+                />
+                <FieldError message={errors[`projects.${index}.repoUrl`]} />
+              </div>
+
+              <div>
+                <label className="mb-1 block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted)]">
+                  Impact metrics (comma separated, max 4)
+                </label>
+                <input
+                  type="text"
+                  value={project.metrics.join(", ")}
+                  placeholder="~40% faster backend, 0-to-1 in 1 month"
+                  onChange={(e) =>
+                    updateAt(index, {
+                      metrics: e.target.value
+                        .split(",")
+                        .map((s) => s.trim())
+                        .filter(Boolean)
+                        .slice(0, 4),
+                    })
+                  }
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus:border-[var(--text)] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted)]">
+                  Case study · Engineering problem (optional)
+                </label>
+                <textarea
+                  rows={2}
+                  value={project.problem}
+                  onChange={(e) => updateAt(index, { problem: e.target.value })}
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus:border-[var(--text)] focus:outline-none"
+                />
+                <FieldError message={errors[`projects.${index}.problem`]} />
+              </div>
+
+              <div>
+                <label className="mb-1 block font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted)]">
+                  Case study · System architecture (optional)
+                </label>
+                <textarea
+                  rows={2}
+                  value={project.architecture}
+                  onChange={(e) => updateAt(index, { architecture: e.target.value })}
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text)] focus:border-[var(--text)] focus:outline-none"
+                />
+                <FieldError message={errors[`projects.${index}.architecture`]} />
               </div>
             </div>
 

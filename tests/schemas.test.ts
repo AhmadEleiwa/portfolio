@@ -55,4 +55,34 @@ describe("zod schemas and seed content", () => {
     const invalidTheme = { ...validTheme, id: "Warm Paper!" };
     expect(themeSchema.safeParse(invalidTheme).success).toBe(false);
   });
+
+  it("backfills new branding and case-study defaults for legacy stored payloads", () => {
+    const legacyStore = createSeedStore() as unknown as Record<string, unknown>;
+    const legacyContent = structuredClone(
+      legacyStore.content as Record<string, unknown>
+    );
+    const legacySite = legacyContent.site as Record<string, unknown>;
+    delete legacySite.availability;
+    delete legacySite.resumeUrl;
+
+    const legacyProjects = legacyContent.projects as Array<Record<string, unknown>>;
+    for (const p of legacyProjects) {
+      delete p.problem;
+      delete p.architecture;
+      delete p.metrics;
+      delete p.repoUrl;
+    }
+
+    const parsed = storeDataSchema.safeParse({
+      ...legacyStore,
+      content: legacyContent,
+    });
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.content.site.availability).toBe("");
+      expect(parsed.data.content.site.resumeUrl).toBe("");
+      expect(parsed.data.content.projects[0].metrics).toEqual([]);
+      expect(parsed.data.content.projects[0].repoUrl).toBe("");
+    }
+  });
 });

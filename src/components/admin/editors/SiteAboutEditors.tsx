@@ -63,6 +63,44 @@ export function SiteEditor({ site, onChange, errors }: SiteEditorProps) {
           <FieldError message={errors["site.headline"]} />
         </div>
 
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="site-availability"
+              className="mb-1.5 block font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)]"
+            >
+              Availability badge (optional)
+            </label>
+            <input
+              id="site-availability"
+              type="text"
+              value={site.availability}
+              placeholder="Open to AI Engineer roles · Remote"
+              onChange={(e) => onChange({ ...site, availability: e.target.value })}
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm text-[var(--text)] focus:border-[var(--text)] focus:outline-none"
+            />
+            <FieldError message={errors["site.availability"]} />
+          </div>
+
+          <div>
+            <label
+              htmlFor="site-resume"
+              className="mb-1.5 block font-mono text-xs uppercase tracking-[0.12em] text-[var(--muted)]"
+            >
+              Resume / CV URL or path (optional)
+            </label>
+            <input
+              id="site-resume"
+              type="text"
+              value={site.resumeUrl}
+              placeholder="/certs/resume.pdf or https://..."
+              onChange={(e) => onChange({ ...site, resumeUrl: e.target.value })}
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-sm text-[var(--text)] focus:border-[var(--text)] focus:outline-none"
+            />
+            <FieldError message={errors["site.resumeUrl"]} />
+          </div>
+        </div>
+
         <ImageUploadField
           id="site-photo"
           label="Hero photo"

@@ -32,6 +32,8 @@ export const seoSchema = z.object({
 export const siteSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(80),
   headline: z.string().trim().min(1, "Headline is required").max(220),
+  availability: z.string().trim().max(100).default(""),
+  resumeUrl: optionalUrlOrPathSchema.default(""),
   taglines: z
     .array(z.string().trim().min(1, "Tagline cannot be empty").max(40))
     .min(1, "At least one tagline is required")
@@ -54,10 +56,14 @@ export const projectSchema = z.object({
   id: z.string().trim().min(1),
   title: z.string().trim().min(1, "Project title is required").max(100),
   description: z.string().trim().min(1, "Description is required").max(360),
+  problem: z.string().trim().max(400).default(""),
+  architecture: z.string().trim().max(700).default(""),
+  metrics: z.array(z.string().trim().min(1).max(80)).max(4).default([]),
   tag: projectTagSchema,
   stack: z.array(z.string().trim().min(1).max(40)).max(15),
   mediaUrl: optionalUrlOrPathSchema,
   link: optionalUrlOrPathSchema,
+  repoUrl: optionalUrlOrPathSchema.default(""),
   visible: z.boolean(),
   order: z.number().int().min(0),
 });

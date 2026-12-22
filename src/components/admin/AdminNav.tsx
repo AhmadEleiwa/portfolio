@@ -12,7 +12,7 @@ export function AdminNav({ email }: AdminNavProps) {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]">
+    <header className="no-print sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-5">
           <Link
@@ -42,6 +42,16 @@ export function AdminNav({ email }: AdminNavProps) {
               }`}
             >
               Themes
+            </Link>
+            <Link
+              href="/admin/resume"
+              className={`rounded-lg px-2.5 py-1 font-mono text-xs uppercase tracking-[0.1em] ${
+                pathname?.startsWith("/admin/resume")
+                  ? "bg-[var(--inverse-bg)] text-[var(--inverse-text)]"
+                  : "text-[var(--muted)] hover:text-[var(--text)]"
+              }`}
+            >
+              Resume
             </Link>
           </nav>
         </div>

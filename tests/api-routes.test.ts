@@ -38,8 +38,11 @@ vi.mock("next/cache", () => ({
 }));
 
 import { PUT as putContent } from "@/app/api/admin/content/route";
+import { PUT as putResume } from "@/app/api/admin/resume/route";
+import { POST as postTailorResume } from "@/app/api/admin/resume/tailor/route";
 import { PUT as putThemes } from "@/app/api/admin/themes/route";
 import { POST as postUpload } from "@/app/api/admin/upload/route";
+import { createDefaultResume } from "@/lib/resume/defaults";
 
 describe("admin mutation route handlers", () => {
   let tempDir = "";
@@ -223,5 +226,50 @@ describe("admin mutation route handlers", () => {
     const payload = (await goodRes.json()) as { url: string };
     expect(payload.url.startsWith("/uploads/")).toBe(true);
     expect(payload.url.endsWith(".pdf")).toBe(true);
+  });
+
+  it("saves resume config and tailors summary for a target job", async () => {
+    const seed = createSeedStore();
+    const resume = createDefaultResume(seed.content);
+    resume.targetRole = "AI Engineer";
+    resume.summary = "Custom AI Engineer summary for testing.";
+
+    const saveReq = new Request("http://localhost:3000/api/admin/resume", {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        host: "localhost:3000",
+        origin: "http://localhost:3000",
+      },
+      body: JSON.stringify(resume),
+    });
+    const saveRes = await putResume(saveReq);
+    expect(saveRes.status).toBe(200);
+    const saved = (await saveRes.json()) as { ok: boolean; resume: typeof resume };
+    expect(saved.ok).toBe(true);
+    expect(saved.resume.targetRole).toBe("AI Engineer");
+
+    const tailorReq = new Request("http://localhost:3000/api/admin/resume/tailor", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        host: "localhost:3000",
+        origin: "http://localhost:3000",
+      },
+      body: JSON.stringify({
+        targetRole: "AI Engineer",
+        jobDescription: "Looking for React, TypeScript, FastAPI, and RAG experience.",
+        technicalSkills: resume.technicalSkills,
+      }),
+    });
+    const tailorRes = await postTailorResume(tailorReq);
+    expect(tailorRes.status).toBe(200);
+    const tailored = (await tailorRes.json()) as {
+      summary: string;
+      matchedKeywords: string[];
+    };
+    expect(tailored.summary).toContain("AI Engineer");
+    expect(tailored.matchedKeywords).toContain("React");
+    expect(tailored.matchedKeywords).toContain("FastAPI");
   });
 });

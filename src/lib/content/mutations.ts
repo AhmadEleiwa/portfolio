@@ -2,8 +2,10 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { getStorageAdapter } from "@/lib/storage";
 import {
   portfolioContentSchema,
+  resumeConfigSchema,
   themeSchema,
   type PortfolioContent,
+  type ResumeConfig,
   type StoreData,
   type ThemeDefinition,
 } from "@/lib/validation/schemas";
@@ -74,5 +76,19 @@ export async function updateThemesAndActive(
   };
   await adapter.writeStore(next);
   revalidatePortfolio();
+  return next;
+}
+
+export async function updateResumeConfig(resume: ResumeConfig): Promise<StoreData> {
+  const validated = resumeConfigSchema.parse(resume);
+  const adapter = getStorageAdapter();
+  const current = await adapter.readStore();
+  const next: StoreData = {
+    ...current,
+    updatedAt: new Date().toISOString(),
+    resume: validated,
+  };
+  await adapter.writeStore(next);
+  revalidatePath("/resume");
   return next;
 }

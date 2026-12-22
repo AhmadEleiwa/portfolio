@@ -179,6 +179,66 @@ export const themeSchema = z.object({
   tokens: themeTokensSchema,
 });
 
+export const resumeLinkSchema = z.object({
+  label: z.string().trim().min(1, "Label is required").max(40),
+  value: z.string().trim().min(1, "Display text is required").max(80),
+  url: optionalUrlOrPathSchema.default(""),
+});
+
+export const resumeEducationSchema = z.object({
+  id: z.string().trim().min(1),
+  institution: z.string().trim().min(1, "Institution is required").max(140),
+  location: z.string().trim().max(80).default(""),
+  degree: z.string().trim().min(1, "Degree is required").max(140),
+  graduation: z.string().trim().max(60).default(""),
+  visible: z.boolean().default(true),
+});
+
+export const resumeExperienceSchema = z.object({
+  id: z.string().trim().min(1),
+  company: z.string().trim().min(1, "Company is required").max(100),
+  subtitle: z.string().trim().max(120).default(""),
+  role: z.string().trim().min(1, "Role is required").max(100),
+  location: z.string().trim().max(80).default(""),
+  dateRange: z.string().trim().min(1, "Date range is required").max(60),
+  bullets: z.array(z.string().trim().min(1).max(400)).min(1).max(8),
+  visible: z.boolean().default(true),
+});
+
+export const resumeCourseSchema = z.object({
+  id: z.string().trim().min(1),
+  title: z.string().trim().min(1, "Title is required").max(140),
+  provider: z.string().trim().min(1, "Provider is required").max(100),
+  year: z.string().trim().max(40).default(""),
+  visible: z.boolean().default(true),
+});
+
+export const resumeLeadershipSchema = z.object({
+  id: z.string().trim().min(1),
+  title: z.string().trim().min(1, "Title is required").max(100),
+  description: z.string().trim().min(1, "Description is required").max(320),
+  visible: z.boolean().default(true),
+});
+
+export const resumeConfigSchema = z.object({
+  fullName: z.string().trim().min(1, "Full name is required").max(80),
+  location: z.string().trim().max(80).default(""),
+  phone: z.string().trim().max(40).default(""),
+  email: z.string().trim().email("Must be a valid email"),
+  links: z.array(resumeLinkSchema).max(6).default([]),
+  targetRole: z.string().trim().max(100).default("Software Engineer"),
+  summary: z.string().trim().min(1, "Summary is required").max(900),
+  education: z.array(resumeEducationSchema).max(6),
+  experience: z.array(resumeExperienceSchema).max(12),
+  showCourses: z.boolean().default(true),
+  courses: z.array(resumeCourseSchema).max(12).default([]),
+  leadership: z.array(resumeLeadershipSchema).max(8).default([]),
+  languages: z.string().trim().max(240).default(""),
+  technicalSkills: z.string().trim().max(600).default(""),
+  keyCompetencies: z.string().trim().max(320).default(""),
+  density: z.enum(["compact", "standard"]).default("compact"),
+});
+
 export const storeDataSchema = z.object({
   version: z.literal(STORE_VERSION),
   updatedAt: z.string(),
@@ -186,6 +246,7 @@ export const storeDataSchema = z.object({
   draftContent: portfolioContentSchema.nullable().optional(),
   themes: z.array(themeSchema).min(1),
   activeThemeId: z.string().trim().min(1),
+  resume: resumeConfigSchema.optional(),
 });
 
 export const loginInputSchema = z.object({
@@ -210,4 +271,10 @@ export type PortfolioContent = z.infer<typeof portfolioContentSchema>;
 export type HeadingFont = z.infer<typeof headingFontSchema>;
 export type ThemeTokens = z.infer<typeof themeTokensSchema>;
 export type ThemeDefinition = z.infer<typeof themeSchema>;
+export type ResumeLink = z.infer<typeof resumeLinkSchema>;
+export type ResumeEducation = z.infer<typeof resumeEducationSchema>;
+export type ResumeExperience = z.infer<typeof resumeExperienceSchema>;
+export type ResumeCourse = z.infer<typeof resumeCourseSchema>;
+export type ResumeLeadership = z.infer<typeof resumeLeadershipSchema>;
+export type ResumeConfig = z.infer<typeof resumeConfigSchema>;
 export type StoreData = z.infer<typeof storeDataSchema>;

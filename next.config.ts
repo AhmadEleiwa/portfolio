@@ -8,7 +8,7 @@ const baseCspDirectives = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data: https://*.public.blob.vercel-storage.com https:",
   "font-src 'self' data:",
-  "frame-src 'self' blob:",
+  "frame-src 'self' blob: https://*.public.blob.vercel-storage.com",
   "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/((?!certs/).*)",
+        source: "/((?!certs/|uploads/).*)",
         headers: [
           {
             key: "Content-Security-Policy",
@@ -60,6 +60,23 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/certs/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: certCsp,
+          },
+          {
+            key: "X-Frame-Options",
+            value: "SAMEORIGIN",
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+        ],
+      },
+      {
+        source: "/uploads/:path*",
         headers: [
           {
             key: "Content-Security-Policy",

@@ -12,6 +12,7 @@ const EXT_BY_MIME: Record<string, string> = {
   "image/png": ".png",
   "image/webp": ".webp",
   "image/avif": ".avif",
+  "application/pdf": ".pdf",
 };
 
 export interface RedisLike {
@@ -109,10 +110,10 @@ export function createUpstashStorageAdapter(
       await redis.set(STORE_KEY, validated);
     },
 
-    async uploadImage(input: UploadInput): Promise<{ url: string }> {
+    async uploadFile(input: UploadInput): Promise<{ url: string }> {
       const ext = EXT_BY_MIME[input.contentType];
       if (!ext) {
-        throw new Error(`Unsupported image type: ${input.contentType}`);
+        throw new Error(`Unsupported file type: ${input.contentType}`);
       }
       const pathname = `portfolio/${randomUUID()}${ext}`;
       const result = await blob.put(pathname, input.bytes, {
@@ -123,9 +124,17 @@ export function createUpstashStorageAdapter(
       return { url: result.url };
     },
 
-    async deleteImage(url: string): Promise<void> {
+    async deleteFile(url: string): Promise<void> {
       if (!url.startsWith("https://")) return;
       await blob.del(url).catch(() => undefined);
+    },
+
+    async uploadImage(input: UploadInput): Promise<{ url: string }> {
+      return this.uploadFile(input);
+    },
+
+    async deleteImage(url: string): Promise<void> {
+      return this.deleteFile(url);
     },
 
     async checkRateLimit(

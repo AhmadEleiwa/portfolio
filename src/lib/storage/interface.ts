@@ -16,6 +16,8 @@ export interface StorageAdapter {
   readonly mode: "local" | "upstash";
   readStore(): Promise<StoreData>;
   writeStore(data: StoreData): Promise<void>;
+  uploadFile(input: UploadInput): Promise<{ url: string }>;
+  deleteFile(url: string): Promise<void>;
   uploadImage(input: UploadInput): Promise<{ url: string }>;
   deleteImage(url: string): Promise<void>;
   checkRateLimit(

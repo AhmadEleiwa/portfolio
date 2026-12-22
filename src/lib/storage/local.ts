@@ -10,6 +10,7 @@ const EXT_BY_MIME: Record<string, string> = {
   "image/png": ".png",
   "image/webp": ".webp",
   "image/avif": ".avif",
+  "application/pdf": ".pdf",
 };
 
 interface RateBucket {
@@ -111,11 +112,11 @@ export function createLocalStorageAdapter(
       await fs.rename(/*turbopackIgnore: true*/ tmpPath, storeFilePath);
     },
 
-    async uploadImage(input: UploadInput): Promise<{ url: string }> {
+    async uploadFile(input: UploadInput): Promise<{ url: string }> {
       assertWritableEnvironment();
       const ext = EXT_BY_MIME[input.contentType];
       if (!ext) {
-        throw new Error(`Unsupported image type: ${input.contentType}`);
+        throw new Error(`Unsupported file type: ${input.contentType}`);
       }
       await fs.mkdir(/*turbopackIgnore: true*/ uploadsDir, { recursive: true });
       const fileName = `${randomUUID()}${ext}`;
@@ -124,13 +125,21 @@ export function createLocalStorageAdapter(
       return { url: `/uploads/${fileName}` };
     },
 
-    async deleteImage(url: string): Promise<void> {
+    async deleteFile(url: string): Promise<void> {
       assertWritableEnvironment();
       if (!url.startsWith("/uploads/")) return;
       const baseName = path.basename(url);
       if (!baseName || baseName === ".gitkeep") return;
       const targetPath = path.join(/*turbopackIgnore: true*/ uploadsDir, baseName);
       await fs.unlink(/*turbopackIgnore: true*/ targetPath).catch(() => undefined);
+    },
+
+    async uploadImage(input: UploadInput): Promise<{ url: string }> {
+      return this.uploadFile(input);
+    },
+
+    async deleteImage(url: string): Promise<void> {
+      return this.deleteFile(url);
     },
 
     async checkRateLimit(

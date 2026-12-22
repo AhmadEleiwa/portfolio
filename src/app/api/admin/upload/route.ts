@@ -4,12 +4,13 @@ import { requireAdminSession } from "@/lib/auth/session";
 import { getStorageAdapter } from "@/lib/storage";
 
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // 4 MB
-const ALLOWED_MIME_TYPES = new Set([
+const ALLOWED_IMAGE_TYPES = new Set([
   "image/jpeg",
   "image/png",
   "image/webp",
   "image/avif",
 ]);
+const ALLOWED_PDF_TYPES = new Set(["application/pdf"]);
 
 function matchesImageSignature(bytes: Uint8Array, mimeType: string): boolean {
   if (bytes.length < 12) return false;
@@ -33,6 +34,18 @@ function matchesImageSignature(bytes: Uint8Array, mimeType: string): boolean {
   return false;
 }
 
+function matchesPdfSignature(bytes: Uint8Array): boolean {
+  // "%PDF-"
+  return (
+    bytes.length >= 5 &&
+    bytes[0] === 0x25 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x44 &&
+    bytes[3] === 0x46 &&
+    bytes[4] === 0x2d
+  );
+}
+
 export async function POST(request: Request) {
   if (!isSameOriginRequest(request)) {
     return NextResponse.json({ error: "Invalid request origin" }, { status: 403 });
@@ -51,12 +64,28 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Expected multipart form data" }, { status: 400 });
   }
 
-  const file = formData.get("file");
-  if (!(file instanceof File)) {
-    return NextResponse.json({ error: "Missing image file" }, { status: 400 });
+  const rawKind = formData.get("kind");
+  const kind = rawKind === null || rawKind === "" ? "image" : rawKind;
+  if (kind !== "image" && kind !== "pdf") {
+    return NextResponse.json({ error: "Invalid upload kind" }, { status: 400 });
   }
 
-  if (!ALLOWED_MIME_TYPES.has(file.type)) {
+  const file = formData.get("file");
+  if (!(file instanceof File)) {
+    return NextResponse.json(
+      { error: kind === "pdf" ? "Missing PDF file" : "Missing image file" },
+      { status: 400 }
+    );
+  }
+
+  if (kind === "pdf") {
+    if (!ALLOWED_PDF_TYPES.has(file.type)) {
+      return NextResponse.json(
+        { error: "Only PDF files are allowed." },
+        { status: 400 }
+      );
+    }
+  } else if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
     return NextResponse.json(
       { error: "Only JPEG, PNG, WebP, and AVIF images are allowed." },
       { status: 400 }
@@ -65,13 +94,25 @@ export async function POST(request: Request) {
 
   if (file.size <= 0 || file.size > MAX_UPLOAD_BYTES) {
     return NextResponse.json(
-      { error: "Image must be between 1 byte and 4 MB." },
+      {
+        error:
+          kind === "pdf"
+            ? "PDF must be between 1 byte and 4 MB."
+            : "Image must be between 1 byte and 4 MB.",
+      },
       { status: 400 }
     );
   }
 
   const bytes = new Uint8Array(await file.arrayBuffer());
-  if (!matchesImageSignature(bytes, file.type)) {
+  if (kind === "pdf") {
+    if (!matchesPdfSignature(bytes)) {
+      return NextResponse.json(
+        { error: "File contents do not match a valid PDF document." },
+        { status: 400 }
+      );
+    }
+  } else if (!matchesImageSignature(bytes, file.type)) {
     return NextResponse.json(
       { error: "File contents do not match the declared image format." },
       { status: 400 }
@@ -80,7 +121,7 @@ export async function POST(request: Request) {
 
   try {
     const adapter = getStorageAdapter();
-    const uploaded = await adapter.uploadImage({
+    const uploaded = await adapter.uploadFile({
       fileName: file.name,
       contentType: file.type,
       bytes,

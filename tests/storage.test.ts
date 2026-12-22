@@ -56,6 +56,18 @@ describe("storage adapters", () => {
     await adapter.deleteImage(uploaded.url);
     await expect(fs.stat(fileOnDisk)).rejects.toThrow();
 
+    const uploadedPdf = await adapter.uploadFile({
+      fileName: "cert.pdf",
+      contentType: "application/pdf",
+      bytes: new TextEncoder().encode("%PDF-1.7\n"),
+    });
+    expect(uploadedPdf.url.startsWith("/uploads/")).toBe(true);
+    expect(uploadedPdf.url.endsWith(".pdf")).toBe(true);
+    const pdfOnDisk = path.join(uploadsDir, path.basename(uploadedPdf.url));
+    expect((await fs.stat(pdfOnDisk)).isFile()).toBe(true);
+    await adapter.deleteFile(uploadedPdf.url);
+    await expect(fs.stat(pdfOnDisk)).rejects.toThrow();
+
     for (let i = 0; i < 5; i += 1) {
       const rate = await adapter.checkRateLimit("test-ip-1", 5, 900);
       expect(rate.allowed).toBe(true);
@@ -154,6 +166,16 @@ describe("storage adapters", () => {
     expect(blobs.has(url)).toBe(true);
     await adapter.deleteImage(url);
     expect(blobs.has(url)).toBe(false);
+
+    const { url: pdfUrl } = await adapter.uploadFile({
+      fileName: "cert.pdf",
+      contentType: "application/pdf",
+      bytes: new TextEncoder().encode("%PDF-1.7\n"),
+    });
+    expect(pdfUrl.endsWith(".pdf")).toBe(true);
+    expect(blobs.has(pdfUrl)).toBe(true);
+    await adapter.deleteFile(pdfUrl);
+    expect(blobs.has(pdfUrl)).toBe(false);
 
     for (let i = 0; i < 5; i += 1) {
       const r = await adapter.checkRateLimit("ip-upstash", 5, 900);

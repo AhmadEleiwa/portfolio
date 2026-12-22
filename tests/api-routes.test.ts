@@ -165,4 +165,63 @@ describe("admin mutation route handlers", () => {
     const payload = (await goodRes.json()) as { url: string };
     expect(payload.url.startsWith("/uploads/")).toBe(true);
   });
+
+  it("validates PDF magic bytes, enforces kind, and uploads valid PDFs", async () => {
+    const spoofForm = new FormData();
+    spoofForm.append("kind", "pdf");
+    spoofForm.append(
+      "file",
+      new File([new TextEncoder().encode("not-a-pdf-file")], "spoof.pdf", {
+        type: "application/pdf",
+      })
+    );
+    const spoofReq = new Request("http://localhost:3000/api/admin/upload", {
+      method: "POST",
+      headers: {
+        host: "localhost:3000",
+        origin: "http://localhost:3000",
+      },
+      body: spoofForm,
+    });
+    const spoofRes = await postUpload(spoofReq);
+    expect(spoofRes.status).toBe(400);
+
+    const pdfBytes = new TextEncoder().encode("%PDF-1.7\n%EOF\n");
+    const wrongKindForm = new FormData();
+    wrongKindForm.append("kind", "image");
+    wrongKindForm.append(
+      "file",
+      new File([pdfBytes], "cert.pdf", { type: "application/pdf" })
+    );
+    const wrongKindReq = new Request("http://localhost:3000/api/admin/upload", {
+      method: "POST",
+      headers: {
+        host: "localhost:3000",
+        origin: "http://localhost:3000",
+      },
+      body: wrongKindForm,
+    });
+    const wrongKindRes = await postUpload(wrongKindReq);
+    expect(wrongKindRes.status).toBe(400);
+
+    const goodForm = new FormData();
+    goodForm.append("kind", "pdf");
+    goodForm.append(
+      "file",
+      new File([pdfBytes], "certificate.pdf", { type: "application/pdf" })
+    );
+    const goodReq = new Request("http://localhost:3000/api/admin/upload", {
+      method: "POST",
+      headers: {
+        host: "localhost:3000",
+        origin: "http://localhost:3000",
+      },
+      body: goodForm,
+    });
+    const goodRes = await postUpload(goodReq);
+    expect(goodRes.status).toBe(200);
+    const payload = (await goodRes.json()) as { url: string };
+    expect(payload.url.startsWith("/uploads/")).toBe(true);
+    expect(payload.url.endsWith(".pdf")).toBe(true);
+  });
 });

@@ -191,9 +191,16 @@ h3,
   }
 }
 
+.resume-sheet,
+.resume-sheet h1,
+.resume-sheet h2,
+.resume-sheet h3 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+}
+
 @page {
   size: letter;
-  margin: 0.42in 0.5in;
+  margin: 0;
 }
 
 @media print {
@@ -203,25 +210,42 @@ h3,
     color: #111111 !important;
     margin: 0 !important;
     padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .no-print {
     display: none !important;
   }
 
+  .resume-print-root,
+  .resume-print-main,
+  .resume-print-grid,
   .resume-print-wrapper {
     display: block !important;
-    padding: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
     margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     background: #ffffff !important;
+    overflow: visible !important;
   }
 
   .resume-sheet {
     box-shadow: none !important;
     border: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    border-radius: 0 !important;
+    margin: 0 auto !important;
+    padding: 0.38in 0.5in !important;
     max-width: 100% !important;
     width: 100% !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
   }
 }

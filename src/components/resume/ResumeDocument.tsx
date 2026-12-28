@@ -6,10 +6,10 @@ interface ResumeDocumentProps {
 
 export function ResumeDocument({ resume }: ResumeDocumentProps) {
   const isCompact = resume.density === "compact";
-  const baseText = isCompact ? "text-[10.5px] leading-[1.34]" : "text-[11.5px] leading-[1.42]";
-  const sectionGap = isCompact ? "mt-2.5" : "mt-3.5";
+  const baseText = isCompact ? "text-[10.2px] leading-[1.3]" : "text-[11.5px] leading-[1.42]";
+  const sectionGap = isCompact ? "mt-2" : "mt-3.5";
   const headingClass =
-    "border-b border-[#111111] pb-0.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#111111]";
+    "border-b border-[#111111] pb-0.5 text-[10.5px] font-bold uppercase tracking-[0.04em] text-[#111111]";
 
   const visibleEducation = resume.education.filter((e) => e.visible);
   const visibleExperience = resume.experience.filter((e) => e.visible);
@@ -19,9 +19,8 @@ export function ResumeDocument({ resume }: ResumeDocumentProps) {
   return (
     <article
       className={`resume-sheet mx-auto w-full max-w-[8.5in] bg-white text-[#111111] shadow-sm ring-1 ring-black/10 ${
-        isCompact ? "px-8 py-7" : "px-10 py-9"
+        isCompact ? "px-8 py-6" : "px-10 py-9"
       } ${baseText}`}
-      style={{ fontFamily: 'Georgia, "Times New Roman", Times, serif' }}
     >
       {/* Header */}
       <header className="text-center">

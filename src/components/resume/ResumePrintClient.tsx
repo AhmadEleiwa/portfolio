@@ -10,7 +10,7 @@ interface ResumePrintClientProps {
 
 export function ResumePrintClient({ resume }: ResumePrintClientProps) {
   return (
-    <div className="resume-print-wrapper min-h-screen bg-[#e9e7e0] px-4 py-8 sm:px-6">
+    <div className="resume-print-root resume-print-wrapper min-h-screen bg-[#e9e7e0] px-4 py-8 sm:px-6">
       <div className="no-print mx-auto mb-5 flex max-w-[8.5in] flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-sm">
         <div>
           <p className="font-heading text-sm font-medium text-[var(--text)]">

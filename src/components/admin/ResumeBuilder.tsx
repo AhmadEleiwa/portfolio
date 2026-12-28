@@ -181,10 +181,10 @@ export function ResumeBuilder({
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <div className="resume-print-root min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <AdminNav email={adminEmail} />
 
-      <main className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
+      <main className="resume-print-main mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
         {/* Top Action Bar */}
         <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
           <div>
@@ -260,7 +260,7 @@ export function ResumeBuilder({
           </div>
         ) : null}
 
-        <div className="grid gap-6 lg:grid-cols-[460px_1fr] lg:items-start">
+        <div className="resume-print-grid grid gap-6 lg:grid-cols-[460px_1fr] lg:items-start">
           {/* Left Editor Panel */}
           <div className="no-print space-y-4">
             <div

@@ -6,8 +6,8 @@ interface ResumeDocumentProps {
 
 export function ResumeDocument({ resume }: ResumeDocumentProps) {
   const isCompact = resume.density === "compact";
-  const baseText = isCompact ? "text-[10.2px] leading-[1.3]" : "text-[11.5px] leading-[1.42]";
-  const sectionGap = isCompact ? "mt-2" : "mt-3.5";
+  const baseText = isCompact ? "text-[10.5px] leading-[1.4]" : "text-[11.5px] leading-[1.46]";
+  const sectionGap = isCompact ? "mt-2.5" : "mt-3.5";
   const headingClass =
     "border-b border-[#111111] pb-0.5 text-[10.5px] font-bold uppercase tracking-[0.04em] text-[#111111]";
 
@@ -30,30 +30,30 @@ export function ResumeDocument({ resume }: ResumeDocumentProps) {
         {resume.location ? (
           <p className="mt-0.5 text-[11px] text-[#111111]">{resume.location}</p>
         ) : null}
-        <p className="mt-0.5 flex flex-wrap items-center justify-center gap-x-1.5 text-[11px] text-[#111111]">
+        <p className="mt-1 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 text-[11px] leading-[1.45] text-[#111111]">
           {resume.phone ? <span>{resume.phone}</span> : null}
           {resume.phone && resume.email ? <span>|</span> : null}
           {resume.email ? (
             <a
               href={`mailto:${resume.email}`}
-              className="text-[#111111] underline decoration-[#111111]/40 underline-offset-2"
+              className="text-[#1d4ed8] underline decoration-[#1d4ed8]/60 underline-offset-[3px]"
             >
               {resume.email}
             </a>
           ) : null}
         </p>
         {resume.links.length > 0 ? (
-          <p className="mt-0.5 flex flex-wrap items-center justify-center gap-x-2 text-[11px]">
+          <p className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-[11px] leading-[1.45]">
             {resume.links.map((link, idx) => (
-              <span key={`${link.label}-${idx}`} className="inline-flex items-center gap-1">
-                {idx > 0 ? <span className="text-[#555]">·</span> : null}
-                <span>{link.label} |</span>
+              <span key={`${link.label}-${idx}`} className="inline-flex items-center gap-1.5">
+                {idx > 0 ? <span className="mr-1.5 text-[#555]">|</span> : null}
+                <span>{link.label}:</span>
                 {link.url ? (
                   <a
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#1d4ed8] underline underline-offset-2"
+                    className="text-[#1d4ed8] underline decoration-[#1d4ed8]/60 underline-offset-[3px]"
                   >
                     {link.value}
                   </a>
@@ -70,7 +70,7 @@ export function ResumeDocument({ resume }: ResumeDocumentProps) {
       {resume.summary ? (
         <section className={sectionGap}>
           <h2 className={headingClass}>PROFESSIONAL SUMMARY</h2>
-          <p className="mt-1 text-justify text-[#111111]">{resume.summary}</p>
+          <p className="mt-1 text-left text-[#111111]">{resume.summary}</p>
         </section>
       ) : null}
 

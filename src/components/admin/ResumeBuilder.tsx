@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ResumeDocument } from "@/components/resume/ResumeDocument";
 import { SUMMARY_PRESETS } from "@/lib/resume/defaults";
+import { downloadResumePdf } from "@/lib/resume/pdf";
 import type {
   PortfolioContent,
   ResumeConfig,
@@ -42,6 +43,7 @@ export function ResumeBuilder({
   const [matchedKeywords, setMatchedKeywords] = useState<string[]>([]);
   const [tailoring, setTailoring] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -240,10 +242,18 @@ export function ResumeBuilder({
 
             <button
               type="button"
-              onClick={() => window.print()}
-              className="rounded-xl bg-[var(--inverse-bg)] px-4 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[var(--inverse-text)] hover:opacity-90"
+              disabled={downloading}
+              onClick={async () => {
+                setDownloading(true);
+                try {
+                  await downloadResumePdf(resume);
+                } finally {
+                  setDownloading(false);
+                }
+              }}
+              className="rounded-xl bg-[var(--inverse-bg)] px-4 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[var(--inverse-text)] hover:opacity-90 disabled:opacity-50"
             >
-              Download PDF
+              {downloading ? "Generating..." : "Download PDF"}
             </button>
           </div>
         </div>

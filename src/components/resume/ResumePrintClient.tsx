@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { ResumeDocument } from "@/components/resume/ResumeDocument";
+import { downloadResumePdf } from "@/lib/resume/pdf";
 import type { ResumeConfig } from "@/lib/validation/schemas";
 
 interface ResumePrintClientProps {
@@ -9,6 +11,8 @@ interface ResumePrintClientProps {
 }
 
 export function ResumePrintClient({ resume }: ResumePrintClientProps) {
+  const [downloading, setDownloading] = useState(false);
+
   return (
     <div className="resume-print-root resume-print-wrapper min-h-screen bg-[#e9e7e0] px-4 py-8 sm:px-6">
       <div className="no-print mx-auto mb-5 flex max-w-[8.5in] flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-sm">
@@ -36,10 +40,18 @@ export function ResumePrintClient({ resume }: ResumePrintClientProps) {
           </Link>
           <button
             type="button"
-            onClick={() => window.print()}
-            className="rounded-xl bg-[var(--inverse-bg)] px-4 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[var(--inverse-text)] hover:opacity-90"
+            disabled={downloading}
+            onClick={async () => {
+              setDownloading(true);
+              try {
+                await downloadResumePdf(resume);
+              } finally {
+                setDownloading(false);
+              }
+            }}
+            className="rounded-xl bg-[var(--inverse-bg)] px-4 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-[var(--inverse-text)] hover:opacity-90 disabled:opacity-50"
           >
-            Download PDF
+            {downloading ? "Generating..." : "Download PDF"}
           </button>
         </div>
       </div>
